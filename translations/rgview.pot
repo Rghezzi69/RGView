@@ -1,0 +1,2077 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: RGView 1.0.0\n"
+"POT-Creation-Date: 2026-11-29 10:24+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: crates\rgview-app\ui\main.slint:44
+msgctxt "MainWindow"
+msgid "RGView"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:211
+msgctxt "MainWindow"
+msgid "Open an image to start"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:212
+msgctxt "MainWindow"
+msgid "Drag a photo here, use File → Open (Ctrl+O), or paste an image (Ctrl+V)."
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:286
+msgctxt "MainWindow"
+msgid "{} ({})"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:296
+msgctxt "MainWindow"
+msgid "File"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:297
+msgctxt "MainWindow"
+msgid "Open…"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:298 crates\rgview-app\ui\main.slint:670
+msgctxt "MainWindow"
+msgid "Save As…"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:299
+msgctxt "MainWindow"
+msgid "Save as PDF…"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:300
+msgctxt "MainWindow"
+msgid "Print…"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:302 crates\rgview-app\ui\main.slint:662
+msgctxt "MainWindow"
+msgid "Open in Editor"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:303
+msgctxt "MainWindow"
+msgid "Set as Wallpaper"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:305
+msgctxt "MainWindow"
+msgid "Exit"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:308
+msgctxt "MainWindow"
+msgid "Edit"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:309 crates\rgview-app\ui\main.slint:664
+msgctxt "MainWindow"
+msgid "Copy Image"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:310 crates\rgview-app\ui\main.slint:665
+msgctxt "MainWindow"
+msgid "Copy Path"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:311
+msgctxt "MainWindow"
+msgid "Paste Image"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:313 crates\rgview-app\ui\main.slint:667
+msgctxt "MainWindow"
+msgid "Rotate Left"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:314 crates\rgview-app\ui\main.slint:668
+msgctxt "MainWindow"
+msgid "Rotate Right"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:315
+msgctxt "MainWindow"
+msgid "Flip Horizontal"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:316
+msgctxt "MainWindow"
+msgid "Flip Vertical"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:318 crates\rgview-app\ui\main.slint:671
+msgctxt "MainWindow"
+msgid "Delete…"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:321
+msgctxt "MainWindow"
+msgid "View"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:322
+msgctxt "MainWindow"
+msgid "Zoom In"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:323
+msgctxt "MainWindow"
+msgid "Zoom Out"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:324
+msgctxt "MainWindow"
+msgid "Fit to Window"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:325
+msgctxt "MainWindow"
+msgid "Actual Size (100%)"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:326
+msgctxt "MainWindow"
+msgid "Lock Zoom"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:327
+msgctxt "MainWindow"
+msgid "Free Panning"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:329
+msgctxt "MainWindow"
+msgid "Full Screen"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:330 crates\rgview-app\ui\main.slint:452
+msgctxt "MainWindow"
+msgid "Slideshow"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:332
+msgctxt "MainWindow"
+msgid "Show Gallery"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:334
+msgctxt "MainWindow"
+msgid "Sort By"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:335
+msgctxt "MainWindow"
+msgid "Name"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:336
+msgctxt "MainWindow"
+msgid "Date Taken"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:337
+msgctxt "MainWindow"
+msgid "Date Modified"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:338
+msgctxt "MainWindow"
+msgid "File Size"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:340
+msgctxt "MainWindow"
+msgid "Ascending"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:341
+msgctxt "MainWindow"
+msgid "Descending"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:344
+msgctxt "MainWindow"
+msgid "Transparency Background"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:345
+msgctxt "MainWindow"
+msgid "None"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:346
+msgctxt "MainWindow"
+msgid "Checkerboard Behind Window"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:347
+msgctxt "MainWindow"
+msgid "Checkerboard Behind Image"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:350
+msgctxt "MainWindow"
+msgid "Background"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:351 crates\rgview-app\ui\main.slint:358
+msgctxt "MainWindow"
+msgid "Theme"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:352
+msgctxt "MainWindow"
+msgid "Black"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:353
+msgctxt "MainWindow"
+msgid "Grey"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:354
+msgctxt "MainWindow"
+msgid "White"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:356
+msgctxt "MainWindow"
+msgid "Slideshow Options…"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:359
+msgctxt "MainWindow"
+msgid "Follow System"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:360
+msgctxt "MainWindow"
+msgid "Light"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:361
+msgctxt "MainWindow"
+msgid "Dark"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:363
+msgctxt "MainWindow"
+msgid "Colour Management"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:366
+msgctxt "MainWindow"
+msgid "Go"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:367
+msgctxt "MainWindow"
+msgid "Next Image"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:368
+msgctxt "MainWindow"
+msgid "Previous Image"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:369
+msgctxt "MainWindow"
+msgid "First Image"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:370
+msgctxt "MainWindow"
+msgid "Last Image"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:371
+msgctxt "MainWindow"
+msgid "Go to Image…"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:373
+msgctxt "MainWindow"
+msgid "Next Folder"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:374
+msgctxt "MainWindow"
+msgid "Previous Folder"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:376
+msgctxt "MainWindow"
+msgid "Next Frame or Page"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:377
+msgctxt "MainWindow"
+msgid "Previous Frame or Page"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:378
+msgctxt "MainWindow"
+msgid "Play or Pause Animation"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:381
+msgctxt "MainWindow"
+msgid "Tools"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:382 crates\rgview-app\ui\main.slint:447
+msgctxt "MainWindow"
+msgid "Crop"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:383
+msgctxt "MainWindow"
+msgid "Resize"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:384
+msgctxt "MainWindow"
+msgid "Colour Picker"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:385
+msgctxt "MainWindow"
+msgid "Frames"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:387
+msgctxt "MainWindow"
+msgid "Watch Folder for Changes"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:388
+msgctxt "MainWindow"
+msgid "Jump to Newest File"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:390
+msgctxt "MainWindow"
+msgid "Choose Editor…"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:391
+msgctxt "MainWindow"
+msgid "Mouse Buttons…"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:393
+msgctxt "MainWindow"
+msgid "Settings…"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:396
+msgctxt "MainWindow"
+msgid "Help"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:397
+msgctxt "MainWindow"
+msgid "Check for Updates"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:398
+msgctxt "MainWindow"
+msgid "About RGView"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:425
+msgctxt "MainWindow"
+msgid "Toolbar"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:434
+msgctxt "MainWindow"
+msgid "Open"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:436
+msgctxt "MainWindow"
+msgid "Previous image"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:437
+msgctxt "MainWindow"
+msgid "Next image"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:439
+msgctxt "MainWindow"
+msgid "Zoom out"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:440
+msgctxt "MainWindow"
+msgid "Zoom in"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:441
+msgctxt "MainWindow"
+msgid "Fit to window"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:442
+msgctxt "MainWindow"
+msgid "Actual size"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:444
+msgctxt "MainWindow"
+msgid "Rotate left"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:445
+msgctxt "MainWindow"
+msgid "Rotate right"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:448
+msgctxt "MainWindow"
+msgid "Colour picker"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:450
+msgctxt "MainWindow"
+msgid "Show gallery"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:451
+msgctxt "MainWindow"
+msgid "Full screen"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:454
+msgctxt "MainWindow"
+msgid "Delete"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:458
+msgctxt "MainWindow"
+msgid "Settings"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:710
+msgctxt "MainWindow"
+msgid "Gallery"
+msgstr ""
+
+#: crates\rgview-app\ui\main.slint:729
+msgctxt "MainWindow"
+msgid "Image {}"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:101
+#: crates\rgview-app\ui\settings.slint:101
+msgctxt "SettingsPage"
+msgid "Settings"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:136
+msgctxt "SettingsPage"
+msgid "Close"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:146
+msgctxt "SettingsPage"
+msgid "General"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:147
+msgctxt "SettingsPage"
+msgid "Viewer"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:148
+msgctxt "SettingsPage"
+msgid "Keyboard"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:149
+msgctxt "SettingsPage"
+msgid "Mouse"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:150
+msgctxt "SettingsPage"
+msgid "Appearance"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:153
+msgctxt "SettingsPage"
+msgid "Settings pages"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:168
+msgctxt "SettingsPage"
+msgid "Folder"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:170
+msgctxt "SettingsPage"
+msgid "Watch folder for changes"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:175
+msgctxt "SettingsPage"
+msgid "Jump to newest file"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:180
+msgctxt "SettingsPage"
+msgid ""
+"New files show as soon as they finish saving, unless the photo on screen has "
+"unsaved changes."
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:181
+msgctxt "SettingsPage"
+msgid "Editor"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:185
+msgctxt "SettingsPage"
+msgid "Not chosen yet"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:191
+msgctxt "SettingsPage"
+msgid "Choose…"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:193
+msgctxt "SettingsPage"
+msgid "Default viewer"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:197
+msgctxt "SettingsPage"
+msgid ""
+"Open photos in RGView when you double-click them in File Explorer. Windows "
+"asks you to confirm."
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:202
+msgctxt "SettingsPage"
+msgid "Make RGView the Default Viewer…"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:206
+msgctxt "SettingsPage"
+msgid "Settings folder"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:216
+msgctxt "SettingsPage"
+msgid "Open Folder"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:226
+msgctxt "SettingsPage"
+msgid "Zoom"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:228
+msgctxt "SettingsPage"
+msgid "New images open at"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:229
+msgctxt "SettingsPage"
+msgid "Fit to window"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:229
+msgctxt "SettingsPage"
+msgid "Actual size (100%)"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:234
+msgctxt "SettingsPage"
+msgid "100% shows"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:235
+msgctxt "SettingsPage"
+msgid "One photo pixel per screen pixel"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:235
+msgctxt "SettingsPage"
+msgid "Pixels sized by Windows display scaling"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:240
+msgctxt "SettingsPage"
+msgid "Sharp pixels from"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:241
+msgctxt "SettingsPage"
+msgid "Never"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:245
+msgctxt "SettingsPage"
+msgid ""
+"Below this zoom the picture is smoothed; from it up, each photo pixel shows "
+"as a sharp square, for checking focus."
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:247
+msgctxt "SettingsPage"
+msgid "Free panning (any part of the photo can be dragged to the centre)"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:251
+msgctxt "SettingsPage"
+msgid "Colour and background"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:253
+msgctxt "SettingsPage"
+msgid "Colour management"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:258
+msgctxt "SettingsPage"
+msgid "Behind transparent parts"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:259
+msgctxt "SettingsPage"
+msgid "Nothing"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:259
+msgctxt "SettingsPage"
+msgid "Checkerboard behind the window"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:259
+msgctxt "SettingsPage"
+msgid "Checkerboard behind the image"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:264
+msgctxt "SettingsPage"
+msgid "Background"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:265
+#: crates\rgview-app\ui\settings.slint:265
+msgctxt "SettingsPage"
+msgid "Theme"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:265
+msgctxt "SettingsPage"
+msgid "Black"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:265
+msgctxt "SettingsPage"
+msgid "Grey"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:265
+msgctxt "SettingsPage"
+msgid "White"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:269
+msgctxt "SettingsPage"
+msgid "Slideshow"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:272
+#: crates\rgview-app\ui\settings.slint:272
+msgctxt "SettingsPage"
+msgid "Seconds per image"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:283
+msgctxt "SettingsPage"
+msgid "Show a countdown"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:293
+msgctxt "SettingsPage"
+msgid ""
+"Choose a command, then Set Shortcut and press the keys. Esc, Tab and Enter "
+"cannot be used."
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:296
+msgctxt "SettingsPage"
+msgid "Command"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:296
+msgctxt "SettingsPage"
+msgid "Shortcut"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:299
+msgctxt "SettingsPage"
+msgid "Commands and their shortcuts"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:302
+msgctxt "SettingsPage"
+msgid "Press the new shortcut now (Esc cancels)…"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:309
+msgctxt "SettingsPage"
+msgid "Set Shortcut"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:315
+msgctxt "SettingsPage"
+msgid "Clear"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:321
+#: crates\rgview-app\ui\settings.slint:321
+msgctxt "SettingsPage"
+msgid "Restore Defaults"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:333
+msgctxt "SettingsPage"
+msgid "Buttons"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:334
+msgctxt "SettingsPage"
+msgid "What each button does when you click on the image."
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:335
+msgctxt "SettingsPage"
+msgid "Left click"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:336
+msgctxt "SettingsPage"
+msgid "Left double-click"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:337
+msgctxt "SettingsPage"
+msgid "Right click"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:338
+msgctxt "SettingsPage"
+msgid "Wheel click"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:339
+msgctxt "SettingsPage"
+msgid "Back"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:340
+msgctxt "SettingsPage"
+msgid "Forward"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:342
+msgctxt "SettingsPage"
+msgid "Ask before a mouse button deletes an image"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:346
+#: crates\rgview-app\ui\settings.slint:346
+msgctxt "SettingsPage"
+msgid "Wheel"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:348
+msgctxt "SettingsPage"
+msgid "Ctrl + wheel"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:349
+msgctxt "SettingsPage"
+msgid "Shift + wheel"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:350
+msgctxt "SettingsPage"
+msgid "Alt + wheel"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:351
+msgctxt "SettingsPage"
+msgid "Sideways scrolling"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:367
+msgctxt "SettingsPage"
+msgid "Follow system"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:367
+msgctxt "SettingsPage"
+msgid "Light"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:367
+msgctxt "SettingsPage"
+msgid "Dark"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:372
+msgctxt "SettingsPage"
+msgid "Show gallery"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:377
+msgctxt "SettingsPage"
+msgid "Renderer"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:378
+msgctxt "SettingsPage"
+msgid "Automatic"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:378
+msgctxt "SettingsPage"
+msgid "Software"
+msgstr ""
+
+#: crates\rgview-app\ui\settings.slint:382
+msgctxt "SettingsPage"
+msgid "The renderer changes next time RGView starts. In use now: {}."
+msgstr ""
+
+----- General 
+------------------------------------------------------------------------
+#: crates\rgview-app\ui\strings.slint:9
+msgctxt "Strings"
+msgid "No image open"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:10
+msgctxt "Strings"
+msgid "Cancel"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:11
+msgctxt "Strings"
+msgid "None"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:12
+msgctxt "Strings"
+msgid "Opening…"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:13
+msgctxt "Strings"
+msgid "Working…"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:14
+msgctxt "Strings"
+msgid "Loading {}…"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:15
+msgctxt "Strings"
+msgid "{} — RGView"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:16
+msgctxt "Strings"
+msgid "{} (edited) — RGView"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:17
+msgctxt "Strings"
+msgid "“{}” is not available yet."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:18
+msgctxt "Strings"
+msgid "Open an image first."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:19
+msgctxt "Strings"
+msgid "Open a folder of images first."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:20
+msgctxt "Strings"
+msgid "Could not open {}: {}"
+msgstr ""
+
+----- Status bar 
+---------------------------------------------------------------------
+#: crates\rgview-app\ui\strings.slint:23
+msgctxt "Strings"
+msgid "Frame {} of {}"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:24
+msgctxt "Strings"
+msgid "Page {} of {}"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:25
+msgctxt "Strings"
+msgid "(paused)"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:26
+msgctxt "Strings"
+msgid "(not saved)"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:27
+msgctxt "Strings"
+msgid "(edited)"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:28
+msgctxt "Strings"
+msgid "{n} image"
+msgid_plural "{n} images"
+msgstr[0] ""
+msgstr[1] ""
+
+#: crates\rgview-app\ui\strings.slint:29
+msgctxt "Strings"
+msgid "checking for changes every 2 s"
+msgstr ""
+
+----- Opening and browsing 
+-------------------------------------------------------------
+#: crates\rgview-app\ui\strings.slint:32
+msgctxt "Strings"
+msgid "Cannot open {}"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:33
+msgctxt "Strings"
+msgid "No images here"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:34
+msgctxt "Strings"
+msgid "This folder has no JPEG, PNG, GIF, WebP, TIFF or SVG images."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:35
+msgctxt "Strings"
+msgid "The file or folder does not exist."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:36
+msgctxt "Strings"
+msgid "This is the first image in the folder."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:37
+msgctxt "Strings"
+msgid "This is the last image in the folder."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:38
+msgctxt "Strings"
+msgid "There is no next folder with images."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:39
+msgctxt "Strings"
+msgid "There is no previous folder with images."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:40
+msgctxt "Strings"
+msgid "Could not read the folders: {}"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:41
+msgctxt "Strings"
+msgid "Reading the dates photos were taken…"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:42
+msgctxt "Strings"
+msgid "This image has only one frame."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:43
+msgctxt "Strings"
+msgid "This image is not animated."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:44
+msgctxt "Strings"
+msgid "This is the first page."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:45
+msgctxt "Strings"
+msgid "This is the last page."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:46
+msgctxt "Strings"
+msgid "This folder cannot be watched for changes: {}"
+msgstr ""
+
+----- Decoding and saving errors (from the codecs) 
+-----------------------------------
+#: crates\rgview-app\ui\strings.slint:49
+msgctxt "Strings"
+msgid "This file type is not supported."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:50
+msgctxt "Strings"
+msgid "The file no longer exists."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:51
+msgctxt "Strings"
+msgid "The file could not be read ({})."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:52
+msgctxt "Strings"
+msgid "The file is damaged or is not a valid image ({})."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:53
+msgctxt "Strings"
+msgid "The image is too large to open."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:54
+msgctxt "Strings"
+msgid "The image could not be decoded."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:55
+msgctxt "Strings"
+msgid "The image could not be read again: {}"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:56
+msgctxt "Strings"
+msgid "The file could not be written ({})."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:57
+msgctxt "Strings"
+msgid "{} images can be at most {} pixels wide or high."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:58
+msgctxt "Strings"
+msgid "The image could not be saved ({})."
+msgstr ""
+
+----- Questions 
+----------------------------------------------------------------------
+#: crates\rgview-app\ui\strings.slint:61
+msgctxt "Strings"
+msgid "Delete image"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:62
+msgctxt "Strings"
+msgid "Move this image to the Recycle Bin?"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:63
+msgctxt "Strings"
+msgid "Delete"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:64
+msgctxt "Strings"
+msgid "Replace file"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:65
+msgctxt "Strings"
+msgid "“{}” already exists. Replace it?"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:66
+msgctxt "Strings"
+msgid "Replace"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:67
+msgctxt "Strings"
+msgid "Discard changes"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:68
+msgctxt "Strings"
+msgid "Your changes to “{}” have not been saved. Discard them?"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:69
+msgctxt "Strings"
+msgid "Discard"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:70
+msgctxt "Strings"
+msgid "Your changes were kept."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:71
+msgctxt "Strings"
+msgid "Settings need resetting"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:72
+msgctxt "Strings"
+msgid ""
+"Your settings were saved by an older version of RGView and cannot be used as "
+"they are. Reset them to the defaults? Choosing No closes RGView without "
+"changing anything."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:73
+msgctxt "Strings"
+msgid "Reset Settings"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:74
+msgctxt "Strings"
+msgid "No"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:75
+msgctxt "Strings"
+msgid "Go to image"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:76
+msgctxt "Strings"
+msgid "Image number (1 to {}):"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:77
+msgctxt "Strings"
+msgid "Go"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:78
+msgctxt "Strings"
+msgid "Enter a number from 1 to {}."
+msgstr ""
+
+----- Startup notices 
+----------------------------------------------------------------
+#: crates\rgview-app\ui\strings.slint:81
+msgctxt "Strings"
+msgid ""
+"RGView did not finish starting last time with the {} renderer, so it is "
+"using {} instead."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:82
+msgctxt "Strings"
+msgid ""
+"Your settings file could not be read, so RGView started with the default "
+"settings. The old file was kept as rgview.json.bad."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:83
+msgctxt "Strings"
+msgid ""
+"Your settings file could not be read, so RGView is using the default "
+"settings for now. Changes will not be saved."
+msgstr ""
+
+----- Saving, copying, pasting, deleting 
+---------------------------------------------
+#: crates\rgview-app\ui\strings.slint:86
+msgctxt "Strings"
+msgid "Open Image"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:87
+msgctxt "Strings"
+msgid "Images"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:88
+msgctxt "Strings"
+msgid "Save As"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:89
+msgctxt "Strings"
+msgid "JPEG image"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:90
+msgctxt "Strings"
+msgid "PNG image"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:91
+msgctxt "Strings"
+msgid "GIF image"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:92
+msgctxt "Strings"
+msgid "WebP image"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:93
+msgctxt "Strings"
+msgid "TIFF image"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:94
+msgctxt "Strings"
+msgid "TIFF image (.tif)"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:95
+msgctxt "Strings"
+msgid "Save as JPEG"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:96
+msgctxt "Strings"
+msgid "Save as WebP"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:97
+msgctxt "Strings"
+msgid "Save as TIFF"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:98
+msgctxt "Strings"
+msgid ""
+"RGView can save as JPEG, PNG, GIF, WebP or TIFF. Choose one of these file "
+"types."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:99
+msgctxt "Strings"
+msgid "Saving {}…"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:100
+msgctxt "Strings"
+msgid "Saved {}."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:101
+msgctxt "Strings"
+msgid "Not saved."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:102
+msgctxt "Strings"
+msgid "Could not save {}."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:103
+msgctxt "Strings"
+msgid "Could not save {}. {}"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:104
+msgctxt "Strings"
+msgid "Pasting…"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:105
+msgctxt "Strings"
+msgid "Pasted image"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:106
+msgctxt "Strings"
+msgid "The clipboard has no image or image file."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:107
+msgctxt "Strings"
+msgid "Could not read the clipboard: {}"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:108
+msgctxt "Strings"
+msgid "Copying…"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:109
+msgctxt "Strings"
+msgid "Copied {}"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:110
+msgctxt "Strings"
+msgid "Copied the image."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:111
+msgctxt "Strings"
+msgid "Could not copy: {}"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:112
+msgctxt "Strings"
+msgid "Could not copy the image: {}"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:113
+msgctxt "Strings"
+msgid "Deleting {}…"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:114
+msgctxt "Strings"
+msgid "Moved {} to the Recycle Bin."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:115
+msgctxt "Strings"
+msgid "Could not move {} to the Recycle Bin. {}"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:116
+msgctxt "Strings"
+msgid "This image has not been saved to a file."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:117
+msgctxt "Strings"
+msgid "Save the image to a file first."
+msgstr ""
+
+----- Tools 
+---------------------------------------------------------------------------
+#: crates\rgview-app\ui\strings.slint:120
+msgctxt "Strings"
+msgid "Drag on the image to select an area first."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:121
+msgctxt "Strings"
+msgid "Open the Resize tool first."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:122
+msgctxt "Strings"
+msgid "Point at the image with the Colour Picker first."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:123
+msgctxt "Strings"
+msgid "Selection: {} × {} pixels"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:124
+msgctxt "Strings"
+msgid "No selection yet."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:125
+msgctxt "Strings"
+msgid "Enter a width and a height."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:126
+msgctxt "Strings"
+msgid "The new size must be from 1 to 100,000 pixels each way."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:127
+msgctxt "Strings"
+msgid "That size is too large to hold in memory."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:128
+msgctxt "Strings"
+msgid "New size: {} × {} pixels ({} megapixels)"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:129
+msgctxt "Strings"
+msgid "Resized to {} × {} pixels."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:130
+msgctxt "Strings"
+msgid "Export All Frames To"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:131
+msgctxt "Strings"
+msgid "Exporting…"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:132
+msgctxt "Strings"
+msgid "Exported every frame to {}."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:133
+msgctxt "Strings"
+msgid "Exported every page to {}."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:134
+msgctxt "Strings"
+msgid "Could not export the frames. {}"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:135
+msgctxt "Strings"
+msgid "Could not export the pages. {}"
+msgstr ""
+
+----- View and options 
+-----------------------------------------------------------------
+#: crates\rgview-app\ui\strings.slint:138
+msgctxt "Strings"
+msgid "Colour management on."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:139
+msgctxt "Strings"
+msgid "Colour management off."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:140
+msgctxt "Strings"
+msgid "Free panning on."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:141
+msgctxt "Strings"
+msgid "Free panning off."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:142
+msgctxt "Strings"
+msgid "Watching the folder for changes."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:143
+msgctxt "Strings"
+msgid "No longer watching the folder for changes."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:144
+msgctxt "Strings"
+msgid "New files will be shown as they arrive."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:145
+msgctxt "Strings"
+msgid "New files will be added to the list without being shown."
+msgstr ""
+
+----- Mouse and editor 
+---------------------------------------------------------------
+#: crates\rgview-app\ui\strings.slint:148
+msgctxt "Strings"
+msgid "Mouse buttons saved."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:149
+msgctxt "Strings"
+msgid "Your unsaved changes are not in the file the editor opens."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:150
+msgctxt "Strings"
+msgid ""
+"Could not start {} ({}). Choose the editor again in Settings → General, or "
+"with Tools → Choose Editor…"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:151
+msgctxt "Strings"
+msgid "Choose Your Image Editor"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:152
+msgctxt "Strings"
+msgid "Programs"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:153
+msgctxt "Strings"
+msgid "Editor: {}."
+msgstr ""
+
+----- Desktop: wallpaper, associations, PDF, printing, updates 
+----------------------
+#: crates\rgview-app\ui\strings.slint:156
+msgctxt "Strings"
+msgid "Setting the wallpaper…"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:157
+msgctxt "Strings"
+msgid "Set as the desktop wallpaper."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:158
+msgctxt "Strings"
+msgid "Could not set the wallpaper. {}"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:159
+msgctxt "Strings"
+msgid "Image (RGView)"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:160
+msgctxt "Strings"
+msgid "Views photos and images"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:161
+msgctxt "Strings"
+msgid "Registering RGView for photos and images…"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:162
+msgctxt "Strings"
+msgid ""
+"RGView is registered for JPEG, PNG, GIF, WebP, TIFF and SVG. Choose it in "
+"Windows' Default apps, now open."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:163
+msgctxt "Strings"
+msgid "Could not register RGView as an image viewer. {}"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:164
+msgctxt "Strings"
+msgid "Save as PDF"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:165
+msgctxt "Strings"
+msgid "PDF document"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:166
+msgctxt "Strings"
+msgid "Preparing to print…"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:167
+msgctxt "Strings"
+msgid "Sent {} to the printer."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:168
+msgctxt "Strings"
+msgid "Not printed."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:169
+msgctxt "Strings"
+msgid "Could not print {}. {}"
+msgstr ""
+
+----- Settings 
+---------------------------------------------------------------------------
+#: crates\rgview-app\ui\strings.slint:171
+msgctxt "Strings"
+msgid "Zoom"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:172
+msgctxt "Strings"
+msgid "Next or previous image"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:173
+msgctxt "Strings"
+msgid "Move the image up or down"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:174
+msgctxt "Strings"
+msgid "Move the image left or right"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:175
+msgctxt "Strings"
+msgid "Nothing"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:176
+msgctxt "Strings"
+msgid "The renderer changes next time RGView starts."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:177
+msgctxt "Strings"
+msgid "Shortcut not changed."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:178
+msgctxt "Strings"
+msgid "All shortcuts are back to the defaults."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:179
+msgctxt "Strings"
+msgid "Mouse buttons and wheel are back to the defaults."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:180
+msgctxt "Strings"
+msgid "Esc, Tab and Enter cannot be shortcuts."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:181
+msgctxt "Strings"
+msgid "That key cannot be used as a shortcut."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:182
+msgctxt "Strings"
+msgid "Shortcut in use"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:183
+msgctxt "Strings"
+msgid "{} is the shortcut for {}. Move it to {}?"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:184
+msgctxt "Strings"
+msgid "Move"
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:185
+msgctxt "Strings"
+msgid "{} has no shortcut now."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:186
+msgctxt "Strings"
+msgid "{}: {}."
+msgstr ""
+
+#: crates\rgview-app\ui\strings.slint:187
+msgctxt "Strings"
+msgid "{}: {} (moved from {})."
+msgstr ""
+
+#: crates\rgview-app\ui\tools.slint:33
+msgctxt "ColourRow"
+msgid "On screen: {}"
+msgstr ""
+
+#: crates\rgview-app\ui\tools.slint:39
+msgctxt "ColourRow"
+msgid "Copy"
+msgstr ""
+
+#: crates\rgview-app\ui\tools.slint:39
+msgctxt "ColourRow"
+msgid "Copy {}"
+msgstr ""
+
+#: crates\rgview-app\ui\tools.slint:95 crates\rgview-app\ui\tools.slint:122
+msgctxt "ToolPanel"
+msgid "Crop"
+msgstr ""
+
+#: crates\rgview-app\ui\tools.slint:95 crates\rgview-app\ui\tools.slint:179
+msgctxt "ToolPanel"
+msgid "Resize"
+msgstr ""
+
+#: crates\rgview-app\ui\tools.slint:96
+msgctxt "ToolPanel"
+msgid "Colour Picker"
+msgstr ""
+
+#: crates\rgview-app\ui\tools.slint:96
+msgctxt "ToolPanel"
+msgid "Frames"
+msgstr ""
+
+#: crates\rgview-app\ui\tools.slint:105
+msgctxt "ToolPanel"
+msgid "Close (Esc)"
+msgstr ""
+
+#: crates\rgview-app\ui\tools.slint:112 crates\rgview-app\ui\tools.slint:117
+msgctxt "ToolPanel"
+msgid "Aspect ratio"
+msgstr ""
+
+#: crates\rgview-app\ui\tools.slint:114
+msgctxt "ToolPanel"
+msgid "Free"
+msgstr ""
+
+#: crates\rgview-app\ui\tools.slint:119
+msgctxt "ToolPanel"
+msgid "Drag on the image to choose the area to keep. Drag inside it to move it."
+msgstr ""
+
+#: crates\rgview-app\ui\tools.slint:128
+msgctxt "ToolPanel"
+msgid "Copy Selection"
+msgstr ""
+
+#: crates\rgview-app\ui\tools.slint:133
+msgctxt "ToolPanel"
+msgid "Save Selection As…"
+msgstr ""
+
+#: crates\rgview-app\ui\tools.slint:141
+msgctxt "ToolPanel"
+msgid "New size"
+msgstr ""
+
+#: crates\rgview-app\ui\tools.slint:143
+msgctxt "ToolPanel"
+msgid "Pixels"
+msgstr ""
+
+#: crates\rgview-app\ui\tools.slint:143
+msgctxt "ToolPanel"
+msgid "Percent"
+msgstr ""
+
+#: crates\rgview-app\ui\tools.slint:146
+msgctxt "ToolPanel"
+msgid "Unit"
+msgstr ""
+
+#: crates\rgview-app\ui\tools.slint:153 crates\rgview-app\ui\tools.slint:154
+msgctxt "ToolPanel"
+msgid "Width"
+msgstr ""
+
+#: crates\rgview-app\ui\tools.slint:161 crates\rgview-app\ui\tools.slint:162
+msgctxt "ToolPanel"
+msgid "Height"
+msgstr ""
+
+#: crates\rgview-app\ui\tools.slint:167
+msgctxt "ToolPanel"
+msgid "Keep proportions"
+msgstr ""
+
+#: crates\rgview-app\ui\tools.slint:171 crates\rgview-app\ui\tools.slint:175
+msgctxt "ToolPanel"
+msgid "Resampling"
+msgstr ""
+
+#: crates\rgview-app\ui\tools.slint:173
+msgctxt "ToolPanel"
+msgid "Lanczos (best for photos)"
+msgstr ""
+
+#: crates\rgview-app\ui\tools.slint:173
+msgctxt "ToolPanel"
+msgid "Bicubic"
+msgstr ""
+
+#: crates\rgview-app\ui\tools.slint:173
+msgctxt "ToolPanel"
+msgid "Bilinear"
+msgstr ""
+
+#: crates\rgview-app\ui\tools.slint:173
+msgctxt "ToolPanel"
+msgid "Nearest neighbour (pixel art)"
+msgstr ""
+
+#: crates\rgview-app\ui\tools.slint:188
+msgctxt "ToolPanel"
+msgid "Point at the image to read a colour; click to keep it."
+msgstr ""
+
+#: crates\rgview-app\ui\tools.slint:209
+msgctxt "ToolPanel"
+msgid "Previous"
+msgstr ""
+
+#: crates\rgview-app\ui\tools.slint:211
+msgctxt "ToolPanel"
+msgid "Pause"
+msgstr ""
+
+#: crates\rgview-app\ui\tools.slint:211
+msgctxt "ToolPanel"
+msgid "Play"
+msgstr ""
+
+#: crates\rgview-app\ui\tools.slint:214
+msgctxt "ToolPanel"
+msgid "Next"
+msgstr ""
+
+#: crates\rgview-app\ui\tools.slint:216
+msgctxt "ToolPanel"
+msgid "Save This Frame As…"
+msgstr ""
+
+#: crates\rgview-app\ui\tools.slint:217
+msgctxt "ToolPanel"
+msgid "Export All Frames…"
+msgstr ""
+
+#: crates\rgview-app\ui\tools.slint:218
+msgctxt "ToolPanel"
+msgid "Export saves every frame or page as a PNG file in a folder you choose."
+msgstr ""
+
+#: crates\rgview-app\ui\widgets.slint:86
+msgctxt "NoticeBar"
+msgid "Close notice"
+msgstr ""
+
+#: crates\rgview-app\ui\widgets.slint:151
+msgctxt "SaveOptionsOverlay"
+msgid "Type"
+msgstr ""
+
+#: crates\rgview-app\ui\widgets.slint:153
+msgctxt "SaveOptionsOverlay"
+msgid "Lossy (smaller file)"
+msgstr ""
+
+#: crates\rgview-app\ui\widgets.slint:153
+msgctxt "SaveOptionsOverlay"
+msgid "Lossless (exact copy)"
+msgstr ""
+
+#: crates\rgview-app\ui\widgets.slint:155
+msgctxt "SaveOptionsOverlay"
+msgid "WebP type"
+msgstr ""
+
+#: crates\rgview-app\ui\widgets.slint:162
+#: crates\rgview-app\ui\widgets.slint:162
+msgctxt "SaveOptionsOverlay"
+msgid "Quality"
+msgstr ""
+
+#: crates\rgview-app\ui\widgets.slint:173
+msgctxt "SaveOptionsOverlay"
+msgid "Higher quality keeps more detail and makes a larger file."
+msgstr ""
+
+#: crates\rgview-app\ui\widgets.slint:181
+#: crates\rgview-app\ui\widgets.slint:181
+msgctxt "SaveOptionsOverlay"
+msgid "Compression"
+msgstr ""
+
+#: crates\rgview-app\ui\widgets.slint:183
+msgctxt "SaveOptionsOverlay"
+msgid "LZW"
+msgstr ""
+
+#: crates\rgview-app\ui\widgets.slint:183
+msgctxt "SaveOptionsOverlay"
+msgid "ZIP"
+msgstr ""
+
+#: crates\rgview-app\ui\widgets.slint:183
+msgctxt "SaveOptionsOverlay"
+msgid "None"
+msgstr ""
+
+#: crates\rgview-app\ui\widgets.slint:188
+msgctxt "SaveOptionsOverlay"
+msgid "All three keep every detail. None makes the largest file."
+msgstr ""
+
+#: crates\rgview-app\ui\widgets.slint:200
+msgctxt "SaveOptionsOverlay"
+msgid "Cancel"
+msgstr ""
+
+#: crates\rgview-app\ui\widgets.slint:204
+msgctxt "SaveOptionsOverlay"
+msgid "Save"
+msgstr ""
+
+#: crates\rgview-app\ui\widgets.slint:251
+#: crates\rgview-app\ui\widgets.slint:251
+msgctxt "SlideshowOptionsOverlay"
+msgid "Slideshow options"
+msgstr ""
+
+#: crates\rgview-app\ui\widgets.slint:266
+#: crates\rgview-app\ui\widgets.slint:266
+msgctxt "SlideshowOptionsOverlay"
+msgid "Seconds per image"
+msgstr ""
+
+#: crates\rgview-app\ui\widgets.slint:279
+msgctxt "SlideshowOptionsOverlay"
+msgid "Show a countdown"
+msgstr ""
+
+#: crates\rgview-app\ui\widgets.slint:287
+msgctxt "SlideshowOptionsOverlay"
+msgid "Cancel"
+msgstr ""
+
+#: crates\rgview-app\ui\widgets.slint:291
+msgctxt "SlideshowOptionsOverlay"
+msgid "OK"
+msgstr ""
+
+#: crates\rgview-app\ui\widgets.slint:363
+#: crates\rgview-app\ui\widgets.slint:363
+msgctxt "MouseButtonsOverlay"
+msgid "Mouse buttons"
+msgstr ""
+
+#: crates\rgview-app\ui\widgets.slint:376
+msgctxt "MouseButtonsOverlay"
+msgid "What each button does when you click on the image."
+msgstr ""
+
+#: crates\rgview-app\ui\widgets.slint:380
+msgctxt "MouseButtonsOverlay"
+msgid "Left click"
+msgstr ""
+
+#: crates\rgview-app\ui\widgets.slint:381
+msgctxt "MouseButtonsOverlay"
+msgid "Left double-click"
+msgstr ""
+
+#: crates\rgview-app\ui\widgets.slint:382
+msgctxt "MouseButtonsOverlay"
+msgid "Right click"
+msgstr ""
+
+#: crates\rgview-app\ui\widgets.slint:383
+msgctxt "MouseButtonsOverlay"
+msgid "Wheel click"
+msgstr ""
+
+#: crates\rgview-app\ui\widgets.slint:384
+msgctxt "MouseButtonsOverlay"
+msgid "Back"
+msgstr ""
+
+#: crates\rgview-app\ui\widgets.slint:385
+msgctxt "MouseButtonsOverlay"
+msgid "Forward"
+msgstr ""
+
+#: crates\rgview-app\ui\widgets.slint:387
+msgctxt "MouseButtonsOverlay"
+msgid "Ask before a mouse button deletes an image"
+msgstr ""
+
+#: crates\rgview-app\ui\widgets.slint:394
+msgctxt "MouseButtonsOverlay"
+msgid "Restore Defaults"
+msgstr ""
+
+#: crates\rgview-app\ui\widgets.slint:399
+msgctxt "MouseButtonsOverlay"
+msgid "Cancel"
+msgstr ""
+
+#: crates\rgview-app\ui\widgets.slint:403
+msgctxt "MouseButtonsOverlay"
+msgid "OK"
+msgstr ""
+
+#: crates\rgview-app\ui\widgets.slint:562
+msgctxt "AboutOverlay"
+msgid "About RGView"
+msgstr ""
+
+#: crates\rgview-app\ui\widgets.slint:589
+msgctxt "AboutOverlay"
+msgid "Version {}"
+msgstr ""
+
+#: crates\rgview-app\ui\widgets.slint:596
+msgctxt "AboutOverlay"
+msgid ""
+"Free and open-source software, licensed under the GNU General Public "
+"License, version 3 or later."
+msgstr ""
+
+#: crates\rgview-app\ui\widgets.slint:605
+msgctxt "AboutOverlay"
+msgid "Source code:"
+msgstr ""
+
+#: crates\rgview-app\ui\widgets.slint:612
+msgctxt "AboutOverlay"
+msgid "Open the source code page"
+msgstr ""
+
+#: crates\rgview-app\ui\widgets.slint:622
+msgctxt "AboutOverlay"
+msgid "Renderer: {}"
+msgstr ""
+
+#: crates\rgview-app\ui\widgets.slint:631
+#: crates\rgview-app\ui\widgets.slint:631
+#: crates\rgview-app\ui\widgets.slint:631
+msgctxt "AboutOverlay"
+msgid "Third-party Notices"
+msgstr ""
+
+#: crates\rgview-app\ui\widgets.slint:636
+#: crates\rgview-app\ui\widgets.slint:636
+msgctxt "AboutOverlay"
+msgid "Close"
+msgstr ""
+
+#: crates\rgview-app\ui\widgets.slint:654
+msgctxt "AboutOverlay"
+msgid "RGView is built with these libraries, each used under the licence shown."
+msgstr ""
+
+#: crates\rgview-app\ui\widgets.slint:675
+msgctxt "AboutOverlay"
+msgid "Back"
+msgstr ""

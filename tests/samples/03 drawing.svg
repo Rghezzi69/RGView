@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#fafafa"/>
+  <circle cx="200" cy="150" r="100" fill="none" stroke="#1060c0" stroke-width="1.5"/>
+  <path d="M40 260 C 120 40, 280 40, 360 260" fill="none" stroke="#c03030" stroke-width="0.75"/>
+  <text x="200" y="155" font-family="Segoe UI, sans-serif" font-size="14" text-anchor="middle">RGView SVG test</text>
+</svg>

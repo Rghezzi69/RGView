@@ -1,0 +1,5 @@
+# Cargo settings for every build in this repository.
+
+[build]
+# At most two compile jobs at once, to keep memory use down on the test PC (2026-11-25).
+jobs = 2

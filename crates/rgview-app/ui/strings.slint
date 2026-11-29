@@ -1,0 +1,188 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Every message RGView builds in Rust (status bar, notices, questions, errors), in one place and
+// marked for translation like the rest of the UI (NFR-I18N-01; the maintainer's decision, 2026-11-26).
+// Rust asks for each text by name (`text!` in text.rs); `{}` marks a value it fills in.
+// Australian English; the Windows names "Recycle Bin" and "Settings" are capitalised.
+
+export global Strings {
+    // ----- General ------------------------------------------------------------------------
+    public pure function no-image-open() -> string { return @tr("No image open"); }
+    public pure function cancel() -> string { return @tr("Cancel"); }
+    public pure function none() -> string { return @tr("None"); }
+    public pure function opening() -> string { return @tr("Opening…"); }
+    public pure function working() -> string { return @tr("Working…"); }
+    public pure function loading(name: string) -> string { return @tr("Loading {}…", name); }
+    public pure function title-with(name: string) -> string { return @tr("{} — RGView", name); }
+    public pure function title-edited(name: string) -> string { return @tr("{} (edited) — RGView", name); }
+    public pure function not-available(command: string) -> string { return @tr("“{}” is not available yet.", command); }
+    public pure function open-image-first() -> string { return @tr("Open an image first."); }
+    public pure function open-folder-first() -> string { return @tr("Open a folder of images first."); }
+    public pure function could-not-open-path(path: string, error: string) -> string { return @tr("Could not open {}: {}", path, error); }
+
+    // ----- Status bar ---------------------------------------------------------------------
+    public pure function frame-of(n: int, count: int) -> string { return @tr("Frame {} of {}", n, count); }
+    public pure function page-of(n: int, count: int) -> string { return @tr("Page {} of {}", n, count); }
+    public pure function paused() -> string { return @tr("(paused)"); }
+    public pure function not-saved-tag() -> string { return @tr("(not saved)"); }
+    public pure function edited-tag() -> string { return @tr("(edited)"); }
+    public pure function image-count(n: int) -> string { return @tr("{n} image" | "{n} images" % n); }
+    public pure function polling-note() -> string { return @tr("checking for changes every 2 s"); }
+
+    // ----- Opening and browsing -------------------------------------------------------------
+    public pure function cannot-open(name: string) -> string { return @tr("Cannot open {}", name); }
+    public pure function no-images-title() -> string { return @tr("No images here"); }
+    public pure function no-images-text() -> string { return @tr("This folder has no JPEG, PNG, GIF, WebP, TIFF or SVG images."); }
+    public pure function file-missing() -> string { return @tr("The file or folder does not exist."); }
+    public pure function first-image() -> string { return @tr("This is the first image in the folder."); }
+    public pure function last-image() -> string { return @tr("This is the last image in the folder."); }
+    public pure function no-next-folder() -> string { return @tr("There is no next folder with images."); }
+    public pure function no-previous-folder() -> string { return @tr("There is no previous folder with images."); }
+    public pure function could-not-read-folders(error: string) -> string { return @tr("Could not read the folders: {}", error); }
+    public pure function reading-dates() -> string { return @tr("Reading the dates photos were taken…"); }
+    public pure function only-one-frame() -> string { return @tr("This image has only one frame."); }
+    public pure function not-animated() -> string { return @tr("This image is not animated."); }
+    public pure function first-page() -> string { return @tr("This is the first page."); }
+    public pure function last-page() -> string { return @tr("This is the last page."); }
+    public pure function cannot-watch(error: string) -> string { return @tr("This folder cannot be watched for changes: {}", error); }
+
+    // ----- Decoding and saving errors (from the codecs) -----------------------------------
+    public pure function error-unsupported() -> string { return @tr("This file type is not supported."); }
+    public pure function error-gone() -> string { return @tr("The file no longer exists."); }
+    public pure function error-unreadable(detail: string) -> string { return @tr("The file could not be read ({}).", detail); }
+    public pure function error-damaged(detail: string) -> string { return @tr("The file is damaged or is not a valid image ({}).", detail); }
+    public pure function error-too-large() -> string { return @tr("The image is too large to open."); }
+    public pure function error-crashed() -> string { return @tr("The image could not be decoded."); }
+    public pure function error-read-again(reason: string) -> string { return @tr("The image could not be read again: {}", reason); }
+    public pure function error-write(detail: string) -> string { return @tr("The file could not be written ({}).", detail); }
+    public pure function error-too-large-for(format: string, max: string) -> string { return @tr("{} images can be at most {} pixels wide or high.", format, max); }
+    public pure function error-encode(detail: string) -> string { return @tr("The image could not be saved ({}).", detail); }
+
+    // ----- Questions ----------------------------------------------------------------------
+    public pure function delete-title() -> string { return @tr("Delete image"); }
+    public pure function delete-message() -> string { return @tr("Move this image to the Recycle Bin?"); }
+    public pure function delete-button() -> string { return @tr("Delete"); }
+    public pure function replace-title() -> string { return @tr("Replace file"); }
+    public pure function replace-message(name: string) -> string { return @tr("“{}” already exists. Replace it?", name); }
+    public pure function replace-button() -> string { return @tr("Replace"); }
+    public pure function discard-title() -> string { return @tr("Discard changes"); }
+    public pure function discard-message(name: string) -> string { return @tr("Your changes to “{}” have not been saved. Discard them?", name); }
+    public pure function discard-button() -> string { return @tr("Discard"); }
+    public pure function changes-kept() -> string { return @tr("Your changes were kept."); }
+    public pure function reset-title() -> string { return @tr("Settings need resetting"); }
+    public pure function reset-message() -> string { return @tr("Your settings were saved by an older version of RGView and cannot be used as they are. Reset them to the defaults? Choosing No closes RGView without changing anything."); }
+    public pure function reset-button() -> string { return @tr("Reset Settings"); }
+    public pure function no() -> string { return @tr("No"); }
+    public pure function go-to-title() -> string { return @tr("Go to image"); }
+    public pure function go-to-message(count: int) -> string { return @tr("Image number (1 to {}):", count); }
+    public pure function go-button() -> string { return @tr("Go"); }
+    public pure function enter-number(count: int) -> string { return @tr("Enter a number from 1 to {}.", count); }
+
+    // ----- Startup notices ----------------------------------------------------------------
+    public pure function renderer-fell-back(before: string, now: string) -> string { return @tr("RGView did not finish starting last time with the {} renderer, so it is using {} instead.", before, now); }
+    public pure function settings-recovered() -> string { return @tr("Your settings file could not be read, so RGView started with the default settings. The old file was kept as rgview.json.bad."); }
+    public pure function settings-unreadable() -> string { return @tr("Your settings file could not be read, so RGView is using the default settings for now. Changes will not be saved."); }
+
+    // ----- Saving, copying, pasting, deleting ---------------------------------------------
+    public pure function open-dialog-title() -> string { return @tr("Open Image"); }
+    public pure function images-filter() -> string { return @tr("Images"); }
+    public pure function save-dialog-title() -> string { return @tr("Save As"); }
+    public pure function jpeg-filter() -> string { return @tr("JPEG image"); }
+    public pure function png-filter() -> string { return @tr("PNG image"); }
+    public pure function gif-filter() -> string { return @tr("GIF image"); }
+    public pure function webp-filter() -> string { return @tr("WebP image"); }
+    public pure function tiff-filter() -> string { return @tr("TIFF image"); }
+    public pure function tif-filter() -> string { return @tr("TIFF image (.tif)"); }
+    public pure function save-as-jpeg() -> string { return @tr("Save as JPEG"); }
+    public pure function save-as-webp() -> string { return @tr("Save as WebP"); }
+    public pure function save-as-tiff() -> string { return @tr("Save as TIFF"); }
+    public pure function save-types-only() -> string { return @tr("RGView can save as JPEG, PNG, GIF, WebP or TIFF. Choose one of these file types."); }
+    public pure function saving(name: string) -> string { return @tr("Saving {}…", name); }
+    public pure function saved(name: string) -> string { return @tr("Saved {}.", name); }
+    public pure function not-saved() -> string { return @tr("Not saved."); }
+    public pure function could-not-save(name: string) -> string { return @tr("Could not save {}.", name); }
+    public pure function could-not-save-because(name: string, reason: string) -> string { return @tr("Could not save {}. {}", name, reason); }
+    public pure function pasting() -> string { return @tr("Pasting…"); }
+    public pure function pasted-image() -> string { return @tr("Pasted image"); }
+    public pure function clipboard-empty() -> string { return @tr("The clipboard has no image or image file."); }
+    public pure function clipboard-error(error: string) -> string { return @tr("Could not read the clipboard: {}", error); }
+    public pure function copying() -> string { return @tr("Copying…"); }
+    public pure function copied(text: string) -> string { return @tr("Copied {}", text); }
+    public pure function copied-image() -> string { return @tr("Copied the image."); }
+    public pure function could-not-copy(error: string) -> string { return @tr("Could not copy: {}", error); }
+    public pure function could-not-copy-image(error: string) -> string { return @tr("Could not copy the image: {}", error); }
+    public pure function deleting(name: string) -> string { return @tr("Deleting {}…", name); }
+    public pure function moved-to-bin(name: string) -> string { return @tr("Moved {} to the Recycle Bin.", name); }
+    public pure function could-not-move-to-bin(name: string, error: string) -> string { return @tr("Could not move {} to the Recycle Bin. {}", name, error); }
+    public pure function not-saved-to-file() -> string { return @tr("This image has not been saved to a file."); }
+    public pure function save-to-file-first() -> string { return @tr("Save the image to a file first."); }
+
+    // ----- Tools ---------------------------------------------------------------------------
+    public pure function select-area-first() -> string { return @tr("Drag on the image to select an area first."); }
+    public pure function open-resize-first() -> string { return @tr("Open the Resize tool first."); }
+    public pure function picker-first() -> string { return @tr("Point at the image with the Colour Picker first."); }
+    public pure function selection-size(w: string, h: string) -> string { return @tr("Selection: {} × {} pixels", w, h); }
+    public pure function no-selection() -> string { return @tr("No selection yet."); }
+    public pure function enter-size() -> string { return @tr("Enter a width and a height."); }
+    public pure function size-range() -> string { return @tr("The new size must be from 1 to 100,000 pixels each way."); }
+    public pure function size-too-large() -> string { return @tr("That size is too large to hold in memory."); }
+    public pure function new-size(w: string, h: string, megapixels: string) -> string { return @tr("New size: {} × {} pixels ({} megapixels)", w, h, megapixels); }
+    public pure function resized(w: string, h: string) -> string { return @tr("Resized to {} × {} pixels.", w, h); }
+    public pure function export-dialog-title() -> string { return @tr("Export All Frames To"); }
+    public pure function exporting() -> string { return @tr("Exporting…"); }
+    public pure function exported-frames(folder: string) -> string { return @tr("Exported every frame to {}.", folder); }
+    public pure function exported-pages(folder: string) -> string { return @tr("Exported every page to {}.", folder); }
+    public pure function could-not-export-frames(error: string) -> string { return @tr("Could not export the frames. {}", error); }
+    public pure function could-not-export-pages(error: string) -> string { return @tr("Could not export the pages. {}", error); }
+
+    // ----- View and options -----------------------------------------------------------------
+    public pure function colour-management-on() -> string { return @tr("Colour management on."); }
+    public pure function colour-management-off() -> string { return @tr("Colour management off."); }
+    public pure function free-panning-on() -> string { return @tr("Free panning on."); }
+    public pure function free-panning-off() -> string { return @tr("Free panning off."); }
+    public pure function watching-on() -> string { return @tr("Watching the folder for changes."); }
+    public pure function watching-off() -> string { return @tr("No longer watching the folder for changes."); }
+    public pure function jump-on() -> string { return @tr("New files will be shown as they arrive."); }
+    public pure function jump-off() -> string { return @tr("New files will be added to the list without being shown."); }
+
+    // ----- Mouse and editor ---------------------------------------------------------------
+    public pure function mouse-saved() -> string { return @tr("Mouse buttons saved."); }
+    public pure function edits-not-in-file() -> string { return @tr("Your unsaved changes are not in the file the editor opens."); }
+    public pure function editor-failed(name: string, error: string) -> string { return @tr("Could not start {} ({}). Choose the editor again in Settings → General, or with Tools → Choose Editor…", name, error); }
+    public pure function choose-editor-title() -> string { return @tr("Choose Your Image Editor"); }
+    public pure function programs-filter() -> string { return @tr("Programs"); }
+    public pure function editor-chosen(name: string) -> string { return @tr("Editor: {}.", name); }
+
+    // ----- Desktop: wallpaper, associations, PDF, printing, updates ----------------------
+    public pure function setting-wallpaper() -> string { return @tr("Setting the wallpaper…"); }
+    public pure function wallpaper-set() -> string { return @tr("Set as the desktop wallpaper."); }
+    public pure function wallpaper-failed(reason: string) -> string { return @tr("Could not set the wallpaper. {}", reason); }
+    public pure function association-type-name() -> string { return @tr("Image (RGView)"); }
+    public pure function association-description() -> string { return @tr("Views photos and images"); }
+    public pure function registering() -> string { return @tr("Registering RGView for photos and images…"); }
+    public pure function registered() -> string { return @tr("RGView is registered for JPEG, PNG, GIF, WebP, TIFF and SVG. Choose it in Windows' Default apps, now open."); }
+    public pure function could-not-register(error: string) -> string { return @tr("Could not register RGView as an image viewer. {}", error); }
+    public pure function pdf-dialog-title() -> string { return @tr("Save as PDF"); }
+    public pure function pdf-filter() -> string { return @tr("PDF document"); }
+    public pure function preparing-print() -> string { return @tr("Preparing to print…"); }
+    public pure function printed(name: string) -> string { return @tr("Sent {} to the printer.", name); }
+    public pure function not-printed() -> string { return @tr("Not printed."); }
+    public pure function could-not-print(name: string, reason: string) -> string { return @tr("Could not print {}. {}", name, reason); }
+    // ----- Settings ---------------------------------------------------------------------------
+    public pure function wheel-zoom() -> string { return @tr("Zoom"); }
+    public pure function wheel-next-previous() -> string { return @tr("Next or previous image"); }
+    public pure function wheel-pan-up-down() -> string { return @tr("Move the image up or down"); }
+    public pure function wheel-pan-left-right() -> string { return @tr("Move the image left or right"); }
+    public pure function wheel-nothing() -> string { return @tr("Nothing"); }
+    public pure function renderer-next-start() -> string { return @tr("The renderer changes next time RGView starts."); }
+    public pure function shortcut-not-changed() -> string { return @tr("Shortcut not changed."); }
+    public pure function shortcuts-restored() -> string { return @tr("All shortcuts are back to the defaults."); }
+    public pure function mouse-restored() -> string { return @tr("Mouse buttons and wheel are back to the defaults."); }
+    public pure function reserved-keys() -> string { return @tr("Esc, Tab and Enter cannot be shortcuts."); }
+    public pure function key-not-usable() -> string { return @tr("That key cannot be used as a shortcut."); }
+    public pure function shortcut-in-use-title() -> string { return @tr("Shortcut in use"); }
+    public pure function shortcut-in-use(keys: string, owner: string, command: string) -> string { return @tr("{} is the shortcut for {}. Move it to {}?", keys, owner, command); }
+    public pure function move-button() -> string { return @tr("Move"); }
+    public pure function no-shortcut(command: string) -> string { return @tr("{} has no shortcut now.", command); }
+    public pure function shortcut-set(command: string, keys: string) -> string { return @tr("{}: {}.", command, keys); }
+    public pure function shortcut-moved(command: string, keys: string, owner: string) -> string { return @tr("{}: {} (moved from {}).", command, keys, owner); }
+}

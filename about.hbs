@@ -1,0 +1,15 @@
+{{!-- SPDX-License-Identifier: GPL-3.0-or-later --}}
+{{!-- Plain-text template for Help → About → Third-party Notices (OSS-03); see about.toml. --}}
+{{!-- Triple braces keep the text as it is (no HTML escaping). --}}
+Licences used:
+{{#each overview}}
+  {{{name}}}: {{count}} {{#if (eq count 1)}}library{{else}}libraries{{/if}}
+{{/each}}
+{{#each licenses}}
+
+========================================================================
+{{{name}}}
+Used by: {{#each used_by}}{{{crate.name}}} {{{crate.version}}}{{#unless @last}}, {{/unless}}{{/each}}
+------------------------------------------------------------------------
+{{{text}}}
+{{/each}}

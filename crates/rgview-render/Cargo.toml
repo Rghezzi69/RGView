@@ -1,0 +1,16 @@
+[package]
+name = "rgview-render"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+rgview-codecs.workspace = true
+fast_image_resize.workspace = true
+lcms2.workspace = true
+log.workspace = true
+
+[lints]
+workspace = true

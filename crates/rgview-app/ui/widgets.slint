@@ -1,0 +1,687 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Small building blocks for the main window. Colours come from the standard Palette, so they
+// follow the light, dark or system theme.
+
+import { Palette, Button, LineEdit, Slider, ComboBox, SpinBox, CheckBox, ScrollView } from "std-widgets.slint";
+
+// An icon-only toolbar button with a tooltip.
+export component ToolButton inherits Rectangle {
+    in property <image> icon;
+    in property <string> label;
+    in property <bool> checked;
+    callback clicked;
+
+    width: 34px;
+    height: 34px;
+    border-radius: 5px;
+    background: touch.pressed ? Palette.foreground.with-alpha(0.16)
+        : touch.has-hover ? Palette.foreground.with-alpha(0.08)
+        : root.checked ? Palette.accent-background.with-alpha(0.18)
+        : transparent;
+
+    accessible-role: button;
+    accessible-label: root.label;
+    accessible-checked: root.checked;
+    accessible-action-default => { root.clicked(); }
+
+    touch := TouchArea {
+        clicked => { root.clicked(); }
+    }
+
+    Image {
+        source: root.icon;
+        width: 20px;
+        height: 20px;
+        colorize: root.checked ? Palette.accent-background : Palette.foreground;
+    }
+
+    Tooltip {
+        text: @markdown("\{root.label}");
+    }
+}
+
+export component ToolSeparator inherits Rectangle {
+    width: 9px;
+    Rectangle {
+        width: 1px;
+        height: 20px;
+        background: Palette.border;
+    }
+}
+
+// A strip under the toolbar for one-off notices (renderer fallback, settings reset).
+export component NoticeBar inherits Rectangle {
+    in property <string> text;
+    in property <image> info-icon;
+    in property <image> close-icon;
+    callback closed;
+
+    height: 34px;
+    background: Palette.accent-background.with-alpha(0.14);
+    accessible-role: AccessibleRole.text;
+    accessible-label: root.text;
+
+    HorizontalLayout {
+        padding-left: 12px;
+        padding-right: 4px;
+        spacing: 8px;
+        alignment: stretch;
+
+        Image {
+            source: root.info-icon;
+            width: 16px;
+            colorize: Palette.accent-background;
+        }
+
+        Text {
+            text: root.text;
+            vertical-alignment: center;
+            color: Palette.foreground;
+            overflow: elide;
+            horizontal-stretch: 1;
+        }
+
+        ToolButton {
+            icon: root.close-icon;
+            label: @tr("Close notice");
+            y: (parent.height - self.height) / 2;
+            clicked => { root.closed(); }
+        }
+    }
+}
+
+// Save options (FMT-02), shown after the system Save dialog for JPEG, WebP and TIFF only.
+// Enter saves and Escape cancels, wherever the focus is in the box.
+export component SaveOptionsOverlay inherits Rectangle {
+    in property <string> title;
+    // 0 JPEG, 1 WebP, 2 TIFF.
+    in property <int> kind;
+    // 1–100, for JPEG and lossy WebP.
+    in-out property <float> quality;
+    // WebP: 0 lossy, 1 lossless.
+    in-out property <int> webp-mode;
+    // TIFF: 0 LZW, 1 ZIP, 2 none.
+    in-out property <int> compression;
+    callback answered(confirmed: bool);
+
+    background: #00000066;
+
+    // Swallow clicks so nothing behind the overlay reacts.
+    TouchArea { }
+
+    keys := FocusScope {
+        key-pressed(event) => {
+            if (event.text == Key.Return) {
+                root.answered(true);
+                return accept;
+            }
+            if (event.text == Key.Escape) {
+                root.answered(false);
+                return accept;
+            }
+            reject
+        }
+
+        Rectangle {
+            width: min(400px, root.width - 32px);
+            height: layout.preferred-height;
+            border-radius: 8px;
+            background: Palette.alternate-background;
+            border-width: 1px;
+            border-color: Palette.border;
+            drop-shadow-blur: 16px;
+            drop-shadow-color: #00000055;
+            accessible-role: groupbox;
+            accessible-label: root.title;
+
+            layout := VerticalLayout {
+                padding: 20px;
+                spacing: 12px;
+
+                Text {
+                    text: root.title;
+                    font-size: 1.15rem;
+                    font-weight: 600;
+                    color: Palette.foreground;
+                    wrap: word-wrap;
+                }
+
+                if root.kind == 1: VerticalLayout {
+                    spacing: 6px;
+                    Text { text: @tr("Type"); color: Palette.foreground; }
+                    ComboBox {
+                        model: [@tr("Lossy (smaller file)"), @tr("Lossless (exact copy)")];
+                        current-index <=> root.webp-mode;
+                        accessible-label: @tr("WebP type");
+                    }
+                }
+
+                if root.kind == 0 || (root.kind == 1 && root.webp-mode == 0): VerticalLayout {
+                    spacing: 6px;
+                    HorizontalLayout {
+                        Text { text: @tr("Quality"); color: Palette.foreground; horizontal-stretch: 1; }
+                        Text { text: round(root.quality); color: Palette.foreground; }
+                    }
+                    Slider {
+                        minimum: 1;
+                        maximum: 100;
+                        step: 1;
+                        value <=> root.quality;
+                        accessible-label: @tr("Quality");
+                    }
+                    Text {
+                        text: @tr("Higher quality keeps more detail and makes a larger file.");
+                        color: Palette.foreground.with-alpha(0.65);
+                        wrap: word-wrap;
+                    }
+                }
+
+                if root.kind == 2: VerticalLayout {
+                    spacing: 6px;
+                    Text { text: @tr("Compression"); color: Palette.foreground; }
+                    ComboBox {
+                        model: [@tr("LZW"), @tr("ZIP"), @tr("None")];
+                        current-index <=> root.compression;
+                        accessible-label: @tr("Compression");
+                    }
+                    Text {
+                        text: @tr("All three keep every detail. None makes the largest file.");
+                        color: Palette.foreground.with-alpha(0.65);
+                        wrap: word-wrap;
+                    }
+                }
+
+                HorizontalLayout {
+                    alignment: end;
+                    spacing: 8px;
+                    padding-top: 8px;
+
+                    Button {
+                        text: @tr("Cancel");
+                        clicked => { root.answered(false); }
+                    }
+                    Button {
+                        text: @tr("Save");
+                        primary: true;
+                        clicked => { root.answered(true); }
+                    }
+                }
+            }
+        }
+    }
+
+    init => {
+        keys.focus();
+    }
+}
+
+// Slideshow options (spec 4.2): seconds per image and the countdown. Enter saves, Escape
+// cancels (the maintainer's decision, 2026-11-25: View → Slideshow Options… until the Settings window).
+export component SlideshowOptionsOverlay inherits Rectangle {
+    in-out property <int> interval;
+    in-out property <bool> countdown;
+    callback answered(confirmed: bool);
+
+    background: #00000066;
+    TouchArea { }
+
+    keys := FocusScope {
+        key-pressed(event) => {
+            if (event.text == Key.Return) {
+                root.answered(true);
+                return accept;
+            }
+            if (event.text == Key.Escape) {
+                root.answered(false);
+                return accept;
+            }
+            reject
+        }
+
+        Rectangle {
+            width: min(360px, root.width - 32px);
+            height: layout.preferred-height;
+            border-radius: 8px;
+            background: Palette.alternate-background;
+            border-width: 1px;
+            border-color: Palette.border;
+            drop-shadow-blur: 16px;
+            drop-shadow-color: #00000055;
+            accessible-role: groupbox;
+            accessible-label: @tr("Slideshow options");
+
+            layout := VerticalLayout {
+                padding: 20px;
+                spacing: 12px;
+
+                Text {
+                    text: @tr("Slideshow options");
+                    font-size: 1.15rem;
+                    font-weight: 600;
+                    color: Palette.foreground;
+                }
+                HorizontalLayout {
+                    spacing: 8px;
+                    Text {
+                        text: @tr("Seconds per image");
+                        vertical-alignment: center;
+                        color: Palette.foreground;
+                        horizontal-stretch: 1;
+                    }
+                    SpinBox {
+                        minimum: 1;
+                        maximum: 60;
+                        value <=> root.interval;
+                        accessible-label: @tr("Seconds per image");
+                    }
+                }
+                CheckBox {
+                    text: @tr("Show a countdown");
+                    checked <=> root.countdown;
+                }
+                HorizontalLayout {
+                    alignment: end;
+                    spacing: 8px;
+                    padding-top: 8px;
+                    Button {
+                        text: @tr("Cancel");
+                        clicked => { root.answered(false); }
+                    }
+                    Button {
+                        text: @tr("OK");
+                        primary: true;
+                        clicked => { root.answered(true); }
+                    }
+                }
+            }
+        }
+    }
+
+    init => {
+        keys.focus();
+    }
+}
+
+// One row of the Mouse Buttons box: the button's name and a drop-down of commands.
+export component MouseRow inherits HorizontalLayout {
+    in property <string> label;
+    in property <[string]> commands;
+    in-out property <int> choice;
+    in property <length> label-width: 130px;
+    callback selected();
+    spacing: 8px;
+    Text { text: root.label; width: root.label-width; vertical-alignment: center; color: Palette.foreground; }
+    ComboBox {
+        horizontal-stretch: 1;
+        model: root.commands;
+        current-index <=> root.choice;
+        accessible-label: root.label;
+        selected => { root.selected(); }
+    }
+}
+
+// Mouse Buttons box (spec 5.3; the maintainer's decision, 2026-11-26): one drop-down per button, the
+// mouse Delete question, and Restore defaults (PRO-MOUSE-05). Enter accepts, Esc cancels.
+export component MouseButtonsOverlay inherits Rectangle {
+    in property <[string]> commands;
+    in-out property <int> left;
+    in-out property <int> double;
+    in-out property <int> right;
+    in-out property <int> wheel;
+    in-out property <int> back;
+    in-out property <int> forward;
+    in-out property <bool> confirm-delete;
+    callback answered(confirmed: bool);
+    callback restore();
+
+    background: #00000066;
+    TouchArea { }
+
+    keys := FocusScope {
+        key-pressed(event) => {
+            if (event.text == Key.Return) {
+                root.answered(true);
+                return accept;
+            }
+            if (event.text == Key.Escape) {
+                root.answered(false);
+                return accept;
+            }
+            reject
+        }
+
+        Rectangle {
+            width: min(460px, root.width - 32px);
+            height: layout.preferred-height;
+            border-radius: 8px;
+            background: Palette.alternate-background;
+            border-width: 1px;
+            border-color: Palette.border;
+            drop-shadow-blur: 16px;
+            drop-shadow-color: #00000055;
+            accessible-role: groupbox;
+            accessible-label: @tr("Mouse buttons");
+
+            layout := VerticalLayout {
+                padding: 20px;
+                spacing: 10px;
+
+                Text {
+                    text: @tr("Mouse buttons");
+                    font-size: 1.15rem;
+                    font-weight: 600;
+                    color: Palette.foreground;
+                }
+                Text {
+                    text: @tr("What each button does when you click on the image.");
+                    color: Palette.foreground.with-alpha(0.65);
+                    wrap: word-wrap;
+                }
+                MouseRow { label: @tr("Left click"); commands: root.commands; choice <=> root.left; }
+                MouseRow { label: @tr("Left double-click"); commands: root.commands; choice <=> root.double; }
+                MouseRow { label: @tr("Right click"); commands: root.commands; choice <=> root.right; }
+                MouseRow { label: @tr("Wheel click"); commands: root.commands; choice <=> root.wheel; }
+                MouseRow { label: @tr("Back"); commands: root.commands; choice <=> root.back; }
+                MouseRow { label: @tr("Forward"); commands: root.commands; choice <=> root.forward; }
+                CheckBox {
+                    text: @tr("Ask before a mouse button deletes an image");
+                    checked <=> root.confirm-delete;
+                }
+                HorizontalLayout {
+                    spacing: 8px;
+                    padding-top: 8px;
+                    Button {
+                        text: @tr("Restore Defaults");
+                        clicked => { root.restore(); }
+                    }
+                    Rectangle { horizontal-stretch: 1; }
+                    Button {
+                        text: @tr("Cancel");
+                        clicked => { root.answered(false); }
+                    }
+                    Button {
+                        text: @tr("OK");
+                        primary: true;
+                        clicked => { root.answered(true); }
+                    }
+                }
+            }
+        }
+    }
+
+    init => {
+        keys.focus();
+    }
+}
+
+// A modal question drawn over the window: a dimmed backdrop and a centred card.
+// Enter chooses the main button and Escape the cancel button.
+export component MessageOverlay inherits Rectangle {
+    in property <string> title;
+    in property <string> message;
+    in property <string> confirm-label;
+    in property <string> cancel-label;
+    // Optional one-line text field (for example Go to Image).
+    in property <bool> show-input;
+    in-out property <string> input-text;
+    callback answered(confirmed: bool);
+
+    background: #00000066;
+
+    // Swallow clicks so nothing behind the overlay reacts.
+    TouchArea { }
+
+    keys := FocusScope {
+        key-pressed(event) => {
+            if (event.text == Key.Return) {
+                root.answered(true);
+                return accept;
+            }
+            if (event.text == Key.Escape && root.cancel-label != "") {
+                root.answered(false);
+                return accept;
+            }
+            reject
+        }
+    }
+
+    init => {
+        if root.show-input {
+            input.focus();
+        } else {
+            keys.focus();
+        }
+    }
+
+    card := Rectangle {
+        width: min(440px, root.width - 32px);
+        height: layout.preferred-height;
+        border-radius: 8px;
+        background: Palette.alternate-background;
+        border-width: 1px;
+        border-color: Palette.border;
+        drop-shadow-blur: 16px;
+        drop-shadow-color: #00000055;
+        accessible-role: groupbox;
+        accessible-label: root.title;
+
+        layout := VerticalLayout {
+            padding: 20px;
+            spacing: 12px;
+
+            Text {
+                text: root.title;
+                font-size: 1.15rem;
+                font-weight: 600;
+                color: Palette.foreground;
+                wrap: word-wrap;
+            }
+
+            Text {
+                text: root.message;
+                color: Palette.foreground;
+                wrap: word-wrap;
+            }
+
+            input := LineEdit {
+                visible: root.show-input;
+                height: root.show-input ? self.preferred-height : 0px;
+                text <=> root.input-text;
+                accessible-label: root.message;
+                accepted => { root.answered(true); }
+                key-pressed(event) => {
+                    if (event.text == Key.Escape) {
+                        root.answered(false);
+                        return accept;
+                    }
+                    reject
+                }
+            }
+
+            HorizontalLayout {
+                alignment: end;
+                spacing: 8px;
+                padding-top: 8px;
+
+                if root.cancel-label != "": Button {
+                    text: root.cancel-label;
+                    clicked => { root.answered(false); }
+                }
+                Button {
+                    text: root.confirm-label;
+                    primary: true;
+                    clicked => { root.answered(true); }
+                }
+            }
+        }
+    }
+}
+
+// Help → About (OSS-03, OSS-05): version, licence, a link to the source, the renderer in use
+// (moved here from the status bar), and the third-party notices.
+export component AboutOverlay inherits Rectangle {
+    in property <string> version;
+    in property <string> renderer;
+    in property <string> source-url;
+    in property <string> notices;
+    in-out property <bool> show-notices;
+    callback closed();
+    callback open-source();
+
+    background: #00000066;
+
+    // Swallow clicks so nothing behind the overlay reacts.
+    TouchArea { }
+
+    keys := FocusScope {
+        key-pressed(event) => {
+            if (event.text == Key.Escape && root.show-notices) {
+                root.show-notices = false;
+                return accept;
+            }
+            if (event.text == Key.Escape || event.text == Key.Return) {
+                root.closed();
+                return accept;
+            }
+            reject
+        }
+    }
+
+    init => { keys.focus(); }
+
+    card := Rectangle {
+        width: min(520px, root.width - 32px);
+        height: root.show-notices ? min(640px, root.height - 48px) : about.preferred-height;
+        border-radius: 8px;
+        background: Palette.alternate-background;
+        border-width: 1px;
+        border-color: Palette.border;
+        drop-shadow-blur: 16px;
+        drop-shadow-color: #00000055;
+        accessible-role: groupbox;
+        accessible-label: @tr("About RGView");
+
+        about := VerticalLayout {
+            visible: !root.show-notices;
+            padding: 20px;
+            spacing: 12px;
+
+            HorizontalLayout {
+                spacing: 16px;
+                alignment: start;
+
+                Image {
+                    source: @image-url("../../../assets/icon/png/rgview-128.png");
+                    width: 64px;
+                    height: 64px;
+                    accessible-role: none;
+                }
+                VerticalLayout {
+                    alignment: center;
+                    spacing: 2px;
+                    Text {
+                        text: "RGView";
+                        font-size: 1.4rem;
+                        font-weight: 600;
+                        color: Palette.foreground;
+                    }
+                    Text {
+                        text: @tr("Version {}", root.version);
+                        color: Palette.foreground.with-alpha(0.8);
+                    }
+                }
+            }
+
+            Text {
+                text: @tr("Free and open-source software, licensed under the GNU General Public License, version 3 or later.");
+                color: Palette.foreground;
+                wrap: word-wrap;
+            }
+
+            HorizontalLayout {
+                spacing: 6px;
+                alignment: start;
+                Text {
+                    text: @tr("Source code:");
+                    color: Palette.foreground;
+                }
+                link := Text {
+                    text: root.source-url;
+                    color: link-area.has-hover ? Palette.accent-background.darker(0.2) : Palette.accent-background;
+                    accessible-role: button;
+                    accessible-label: @tr("Open the source code page");
+                    accessible-action-default => { root.open-source(); }
+                    link-area := TouchArea {
+                        mouse-cursor: pointer;
+                        clicked => { root.open-source(); }
+                    }
+                }
+            }
+
+            Text {
+                text: @tr("Renderer: {}", root.renderer);
+                color: Palette.foreground.with-alpha(0.6);
+            }
+
+            HorizontalLayout {
+                spacing: 8px;
+                padding-top: 8px;
+
+                Button {
+                    text: @tr("Third-party Notices");
+                    clicked => { root.show-notices = true; }
+                }
+                Rectangle { horizontal-stretch: 1; }
+                Button {
+                    text: @tr("Close");
+                    primary: true;
+                    clicked => { root.closed(); }
+                }
+            }
+        }
+
+        if root.show-notices: VerticalLayout {
+            padding: 20px;
+            spacing: 12px;
+
+            Text {
+                text: @tr("Third-party Notices");
+                font-size: 1.15rem;
+                font-weight: 600;
+                color: Palette.foreground;
+            }
+            Text {
+                text: @tr("RGView is built with these libraries, each used under the licence shown.");
+                color: Palette.foreground;
+                wrap: word-wrap;
+            }
+            ScrollView {
+                vertical-stretch: 1;
+                accessible-role: text;
+                accessible-label: @tr("Third-party Notices");
+                notices-text := Text {
+                    x: 8px;
+                    width: parent.visible-width - 16px;
+                    text: root.notices;
+                    wrap: word-wrap;
+                    font-size: 0.85rem;
+                    color: Palette.foreground;
+                }
+                content-height: notices-text.preferred-height + 16px;
+            }
+            HorizontalLayout {
+                spacing: 8px;
+                Button {
+                    text: @tr("Back");
+                    clicked => { root.show-notices = false; }
+                }
+                Rectangle { horizontal-stretch: 1; }
+                Button {
+                    text: @tr("Close");
+                    primary: true;
+                    clicked => { root.closed(); }
+                }
+            }
+        }
+    }
+}

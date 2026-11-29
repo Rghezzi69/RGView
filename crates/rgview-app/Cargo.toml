@@ -1,0 +1,92 @@
+[package]
+name = "rgview-app"
+description = "RGView image viewer"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "rgview"
+path = "src/main.rs"
+
+[dependencies]
+rgview-core.workspace = true
+rgview-codecs.workspace = true
+rgview-render.workspace = true
+rgview-platform.workspace = true
+log.workspace = true
+arboard.workspace = true
+rfd.workspace = true
+trash.workspace = true
+# The window's native handle, to find the monitor it is on (colour management).
+raw-window-handle = "0.6"
+slint = { version = "1.19", default-features = false, features = [
+    "std",
+    "compat-1-2",
+    "accessibility",
+    "backend-winit",
+    "renderer-femtovg",
+    "renderer-femtovg-wgpu",
+    "renderer-software",
+    # Parent window for the Open dialog.
+    "raw-window-handle-06",
+    # Files dragged in from the file manager arrive only as winit events.
+    "unstable-winit-030",
+] }
+
+[build-dependencies]
+slint-build = "1.19"
+# The icon and version information inside rgview.exe (Explorer → Properties → Details). Used only
+# when building for Windows; the maintainer approved, 2026-11-29.
+winresource = { version = "0.1", default-features = false }
+
+[lints]
+workspace = true
+
+# Installers (RUST-07): build first, then package that build, for example
+#   cargo build --release -p rgview-app
+#   cargo packager --release -p rgview-app -f nsis
+# on Windows (per-user, no administrator rights, OSS-08) and `-f dmg` on macOS. The release
+# workflow uses `--profile dist` (full LTO) for both commands instead of `--release`. The portable
+# ZIP and the Linux tar.gz are made by tools/package.sh, which does not need cargo-packager.
+[package.metadata.packager]
+product-name = "RGView"
+identifier = "io.github.rghezzi69.rgview"
+description = "RGView image viewer"
+homepage = "https://github.com/Rghezzi69/RGView"
+publisher = "RGView"
+copyright = "Copyright © 2026 the RGView authors. Licensed under GPL-3.0-or-later."
+license-file = "../../LICENSE"
+category = "Photography"
+out-dir = "../../target/packages"
+# The Mac app's icon (.icns) takes only these sizes. 24 and 48 px have no icon type, and 1024 px
+# exists only as 512 px at Retina density, which cargo-packager recognises by an "@2x" name;
+# anything else stops it with "No matching IconType" (found by the release workflow runs,
+# 2026-11-29). Windows uses rgview.ico.
+icons = [
+    "../../assets/icon/png/rgview-16.png",
+    "../../assets/icon/png/rgview-32.png",
+    "../../assets/icon/png/rgview-64.png",
+    "../../assets/icon/png/rgview-128.png",
+    "../../assets/icon/png/rgview-256.png",
+    "../../assets/icon/png/rgview-512.png",
+    "../../assets/icon/png/rgview-512@2x.png",
+]
+binaries = [{ path = "rgview", main = true }]
+
+[package.metadata.packager.nsis]
+installer-mode = "currentUser"
+installer-icon = "../../assets/icon/rgview.ico"
+# Uninstalling removes "Make RGView the Default Viewer…" (the file associations) and keeps the
+# user's settings (the maintainer's decision, 2026-11-29). cargo-packager places this text before its own
+# uninstall section, and NSIS runs uninstall sections in order, so rgview.exe is still there.
+preinstall-section = """
+Section "un.RemoveDefaultViewer"
+  ExecWait '"$INSTDIR\\rgview.exe" --unset-default-viewer'
+SectionEnd
+"""
+
+[package.metadata.packager.macos]
+minimum-system-version = "14.0"

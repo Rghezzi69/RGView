@@ -1,0 +1,7 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- One tile of the checkerboard shown behind transparent parts of an image (spec 4.3). -->
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <rect width="16" height="16" fill="#f2f2f2"/>
+  <rect width="8" height="8" fill="#c8c8c8"/>
+  <rect x="8" y="8" width="8" height="8" fill="#c8c8c8"/>
+</svg>

@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Renders the application icon files in assets/icon from its SVGs. A separate tool, not part of
+# the RGView workspace or the app: run it when an icon SVG changes and commit the results.
+#   cargo run --release --manifest-path tools/make-icons/Cargo.toml
+
+[package]
+name = "make-icons"
+version = "0.0.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+
+[workspace]
+
+[dependencies]
+resvg = { version = "0.49", default-features = false }

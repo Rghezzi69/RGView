@@ -1,0 +1,221 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// The tool panel at the right of the image area (spec 4.3): Crop, Resize, Colour Picker and
+// Frames, one at a time (the maintainer's decision, 2026-11-25). Every button sends a command name, like
+// the menus and toolbar.
+
+import { Palette, Button, ComboBox, LineEdit, CheckBox } from "std-widgets.slint";
+import { ToolButton } from "widgets.slint";
+
+component Heading inherits Text {
+    color: Palette.foreground;
+    font-weight: 600;
+}
+
+component Hint inherits Text {
+    color: Palette.foreground.with-alpha(0.65);
+    wrap: word-wrap;
+}
+
+// One colour value as stored in the file, with its Copy button. When colour management shows
+// it differently, the value on screen is a second, dimmer line (empty `on-screen`: no line).
+component ColourRow inherits HorizontalLayout {
+    in property <string> label;
+    in property <string> value;
+    in property <string> on-screen;
+    callback copy();
+    spacing: 8px;
+    Text { text: root.label; width: 36px; vertical-alignment: center; color: Palette.foreground.with-alpha(0.65); }
+    VerticalLayout {
+        horizontal-stretch: 1;
+        alignment: center;
+        Text { text: root.value; color: Palette.foreground; }
+        if root.on-screen != "": Text {
+            text: @tr("On screen: {}", root.on-screen);
+            color: Palette.foreground.with-alpha(0.65);
+            font-size: 0.85rem;
+            wrap: word-wrap;
+        }
+    }
+    Button { text: @tr("Copy"); accessible-label: @tr("Copy {}", root.label); clicked => { root.copy(); } }
+}
+
+export component ToolPanel inherits Rectangle {
+    // 1 Crop, 2 Resize, 3 Colour Picker, 4 Frames.
+    in property <int> tool;
+
+    // Crop
+    in-out property <int> crop-aspect;
+    in property <string> crop-size-text;
+    in property <bool> crop-has-selection;
+
+    // Resize
+    in-out property <int> resize-unit;      // 0 pixels, 1 percent
+    in-out property <string> resize-width;
+    in-out property <string> resize-height;
+    in-out property <bool> resize-lock: true;
+    in-out property <int> resize-method;    // 0 Lanczos, 1 bicubic, 2 bilinear, 3 nearest
+    in property <string> resize-preview;
+    in property <bool> resize-valid;
+
+    // Colour Picker
+    in property <bool> picker-has-colour;
+    in property <color> picker-colour;
+    in property <string> picker-hex;
+    in property <string> picker-rgb;
+    in property <string> picker-hsl;
+    // The values on screen, only when colour management changed them; otherwise empty.
+    in property <string> picker-screen-hex;
+    in property <string> picker-screen-rgb;
+    in property <string> picker-screen-hsl;
+
+    // Frames
+    in property <string> frames-text;
+    in property <bool> frames-animated;
+    in property <bool> frames-playing;
+
+    callback command(name: string);
+    callback crop-aspect-changed();
+    // 0 width typed, 1 height typed, 2 unit, lock or method changed.
+    callback resize-edited(which: int);
+
+    width: 280px;
+    background: Palette.alternate-background;
+    accessible-role: groupbox;
+    accessible-label: title.text;
+
+    Rectangle { x: 0; width: 1px; background: Palette.border; }
+
+    VerticalLayout {
+        padding: 14px;
+        spacing: 10px;
+        alignment: start;
+
+        HorizontalLayout {
+            title := Text {
+                text: root.tool == 1 ? @tr("Crop") : root.tool == 2 ? @tr("Resize")
+                    : root.tool == 3 ? @tr("Colour Picker") : @tr("Frames");
+                font-size: 1.15rem;
+                font-weight: 600;
+                color: Palette.foreground;
+                vertical-alignment: center;
+                horizontal-stretch: 1;
+            }
+            ToolButton {
+                icon: @image-url("icons/close.svg");
+                label: @tr("Close (Esc)");
+                clicked => { root.command("ToolAction:Close"); }
+            }
+        }
+
+        if root.tool == 1: VerticalLayout {
+            spacing: 10px;
+            Heading { text: @tr("Aspect ratio"); }
+            ComboBox {
+                model: [@tr("Free"), "1:1", "3:2", "4:3", "16:9"];
+                current-index <=> root.crop-aspect;
+                selected => { root.crop-aspect-changed(); }
+                accessible-label: @tr("Aspect ratio");
+            }
+            Hint { text: @tr("Drag on the image to choose the area to keep. Drag inside it to move it."); }
+            Text { text: root.crop-size-text; color: Palette.foreground; }
+            Button {
+                text: @tr("Crop");
+                primary: true;
+                enabled: root.crop-has-selection;
+                clicked => { root.command("ToolAction:Crop"); }
+            }
+            Button {
+                text: @tr("Copy Selection");
+                enabled: root.crop-has-selection;
+                clicked => { root.command("ToolAction:CopySelection"); }
+            }
+            Button {
+                text: @tr("Save Selection As…");
+                enabled: root.crop-has-selection;
+                clicked => { root.command("ToolAction:SaveSelection"); }
+            }
+        }
+
+        if root.tool == 2: VerticalLayout {
+            spacing: 10px;
+            Heading { text: @tr("New size"); }
+            ComboBox {
+                model: [@tr("Pixels"), @tr("Percent")];
+                current-index <=> root.resize-unit;
+                selected => { root.resize-edited(2); }
+                accessible-label: @tr("Unit");
+            }
+            HorizontalLayout {
+                spacing: 8px;
+                LineEdit {
+                    text <=> root.resize-width;
+                    input-type: number;
+                    placeholder-text: @tr("Width");
+                    accessible-label: @tr("Width");
+                    edited => { root.resize-edited(0); }
+                }
+                Text { text: "×"; vertical-alignment: center; color: Palette.foreground; }
+                LineEdit {
+                    text <=> root.resize-height;
+                    input-type: number;
+                    placeholder-text: @tr("Height");
+                    accessible-label: @tr("Height");
+                    edited => { root.resize-edited(1); }
+                }
+            }
+            CheckBox {
+                text: @tr("Keep proportions");
+                checked <=> root.resize-lock;
+                toggled => { root.resize-edited(2); }
+            }
+            Heading { text: @tr("Resampling"); }
+            ComboBox {
+                model: [@tr("Lanczos (best for photos)"), @tr("Bicubic"), @tr("Bilinear"), @tr("Nearest neighbour (pixel art)")];
+                current-index <=> root.resize-method;
+                accessible-label: @tr("Resampling");
+            }
+            Text { text: root.resize-preview; color: Palette.foreground; wrap: word-wrap; }
+            Button {
+                text: @tr("Resize");
+                primary: true;
+                enabled: root.resize-valid;
+                clicked => { root.command("ToolAction:Resize"); }
+            }
+        }
+
+        if root.tool == 3: VerticalLayout {
+            spacing: 10px;
+            Hint { text: @tr("Point at the image to read a colour; click to keep it."); }
+            Rectangle {
+                height: 48px;
+                border-radius: 4px;
+                border-width: 1px;
+                border-color: Palette.border;
+                background: root.picker-has-colour ? root.picker-colour : transparent;
+            }
+            if root.picker-has-colour: VerticalLayout {
+                spacing: 6px;
+                ColourRow { label: "HEX"; value: root.picker-hex; on-screen: root.picker-screen-hex; copy => { root.command("CopyColor:Hex"); } }
+                ColourRow { label: "RGB"; value: root.picker-rgb; on-screen: root.picker-screen-rgb; copy => { root.command("CopyColor:Rgb"); } }
+                ColourRow { label: "HSL"; value: root.picker-hsl; on-screen: root.picker-screen-hsl; copy => { root.command("CopyColor:Hsl"); } }
+            }
+        }
+
+        if root.tool == 4: VerticalLayout {
+            spacing: 10px;
+            Text { text: root.frames-text; color: Palette.foreground; }
+            HorizontalLayout {
+                spacing: 8px;
+                Button { text: @tr("Previous"); clicked => { root.command("ViewPreviousFrame"); } }
+                if root.frames-animated: Button {
+                    text: root.frames-playing ? @tr("Pause") : @tr("Play");
+                    clicked => { root.command("ToggleAnimation"); }
+                }
+                Button { text: @tr("Next"); clicked => { root.command("ViewNextFrame"); } }
+            }
+            Button { text: @tr("Save This Frame As…"); clicked => { root.command("SaveAs"); } }
+            Button { text: @tr("Export All Frames…"); clicked => { root.command("ToolAction:ExportFrames"); } }
+            Hint { text: @tr("Export saves every frame or page as a PNG file in a folder you choose."); }
+        }
+    }
+}

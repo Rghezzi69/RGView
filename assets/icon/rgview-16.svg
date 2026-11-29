@@ -1,0 +1,17 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- RGView icon hand-tuned for 16 px: every edge of the brackets is on a whole pixel; brackets 2 px thick with 5 px arms. Render at exactly 16 x 16. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges">
+  <rect x="0" y="0" width="16" height="16" rx="3" fill="#B9B3A6" shape-rendering="geometricPrecision"/>
+  <rect x="1" y="1" width="14" height="14" rx="2" fill="#F4F1EA" shape-rendering="geometricPrecision"/>
+  <g fill="#1F2933">
+    <rect x="2" y="2" width="5" height="2"/>
+    <rect x="2" y="2" width="2" height="5"/>
+    <rect x="9" y="2" width="5" height="2"/>
+    <rect x="12" y="2" width="2" height="5"/>
+    <rect x="2" y="12" width="5" height="2"/>
+    <rect x="2" y="9" width="2" height="5"/>
+    <rect x="9" y="12" width="5" height="2"/>
+    <rect x="12" y="9" width="2" height="5"/>
+  </g>
+  <rect x="6" y="6" width="4" height="4" fill="#E4572E"/>
+</svg>

@@ -1,0 +1,12 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- RGView application icon (design C, "viewfinder"; the maintainer's choice, 2026-11-29). Used for 48 px and up; rgview-16.svg and rgview-32.svg are hand-tuned for the small sizes. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <rect x="12" y="12" width="232" height="232" rx="46" fill="#F4F1EA" stroke="#B9B3A6" stroke-width="8"/>
+  <g fill="none" stroke="#1F2933" stroke-width="28" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M52 100 V52 H100"/>
+    <path d="M156 52 H204 V100"/>
+    <path d="M204 156 V204 H156"/>
+    <path d="M100 204 H52 V156"/>
+  </g>
+  <circle cx="128" cy="128" r="34" fill="#E4572E"/>
+</svg>

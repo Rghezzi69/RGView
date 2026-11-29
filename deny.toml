@@ -1,0 +1,48 @@
+# cargo-deny configuration (RUST-06, ARCH-03, OSS-03, NFR-SEC-02).
+# Every dependency must be under a licence compatible with GPL-3.0-or-later.
+# Only licences actually in use are listed; add one only after checking it is GPL-compatible.
+
+[graph]
+targets = [
+    "x86_64-pc-windows-msvc",
+    "aarch64-pc-windows-msvc",
+    "aarch64-apple-darwin",
+    "x86_64-unknown-linux-gnu",
+]
+all-features = false
+
+[advisories]
+version = 2
+yanked = "deny"
+
+[licenses]
+version = 2
+confidence-threshold = 0.9
+allow = [
+    "GPL-3.0-only",
+    "GPL-3.0-or-later",
+    "MPL-2.0",
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "BSL-1.0",
+    "ISC",
+    "Zlib",
+    "Unicode-3.0",
+    "CC0-1.0",
+    "0BSD",
+    # `wallpaper` (Set as Wallpaper, PLAT-02): public-domain style, GPL-compatible (FSF);
+    # approved by the maintainer, 2026-11-26.
+    "Unlicense",
+]
+
+[bans]
+multiple-versions = "allow"
+wildcards = "deny"
+allow-wildcard-paths = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

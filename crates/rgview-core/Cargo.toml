@@ -1,0 +1,27 @@
+[package]
+name = "rgview-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+rgview-codecs.workspace = true
+rgview-render.workspace = true
+rgview-platform.workspace = true
+log.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+directories.workspace = true
+crossbeam-channel.workspace = true
+lru.workspace = true
+notify.workspace = true
+notify-debouncer-full.workspace = true
+printpdf.workspace = true
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+image.workspace = true

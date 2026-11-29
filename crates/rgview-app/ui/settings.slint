@@ -1,0 +1,393 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// The Settings page (spec 4.4; the maintainer's decisions, 2026-11-26): a full-window page inside the main
+// window with the page list on the left. Every change applies and is saved at once; Close or
+// Esc returns to the photo. Values live on the main window; `changed` tells Rust which one moved.
+
+import { Palette, Button, CheckBox, ComboBox, SpinBox, StandardListView, StandardTableView, ScrollView } from "std-widgets.slint";
+import { MouseRow } from "widgets.slint";
+
+component Heading inherits Text {
+    color: Palette.foreground;
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+component Note inherits Text {
+    color: Palette.foreground.with-alpha(0.65);
+    wrap: word-wrap;
+}
+
+// A label with a drop-down.
+component ChoiceRow inherits HorizontalLayout {
+    in property <string> label;
+    in property <[string]> choices;
+    in-out property <int> choice;
+    callback selected();
+    spacing: 12px;
+    Text { text: root.label; width: 220px; vertical-alignment: center; color: Palette.foreground; }
+    ComboBox {
+        horizontal-stretch: 1;
+        model: root.choices;
+        current-index <=> root.choice;
+        accessible-label: root.label;
+        selected => { root.selected(); }
+    }
+}
+
+export component SettingsPage inherits Rectangle {
+    // 0 General, 1 Viewer, 2 Keyboard, 3 Mouse, 4 Appearance.
+    in-out property <int> page;
+    // Changes when the page should take the keyboard back.
+    in property <int> refocus;
+    changed refocus => { keys.focus(); }
+
+    // General
+    in-out property <bool> watch-folder;
+    in-out property <bool> jump-to-newest;
+    in property <string> editor-name;
+    in property <string> settings-folder;
+    // File associations exist here (Windows; PLAT-03). Elsewhere the button is hidden.
+    in property <bool> can-associate;
+
+    // Viewer
+    in-out property <int> open-at;          // 0 Fit, 1 Actual size
+    in-out property <bool> free-pan;
+    in-out property <int> hundred-percent;  // 0 true 1:1, 1 follows display scaling
+    in-out property <int> sharp-from;       // 0 100%, 1 200%, 2 400%, 3 never
+    in-out property <bool> colour-management;
+    in-out property <int> transparency;     // 0 none, 1 behind window, 2 behind image
+    in-out property <int> backdrop;         // background: 0 theme, 1 black, 2 grey, 3 white
+    in-out property <int> slideshow-seconds;
+    in-out property <bool> slideshow-countdown;
+
+    // Keyboard
+    in property <[[StandardListViewItem]]> shortcut-rows;
+    in-out property <int> shortcut-row: -1;
+    in property <bool> capturing;
+    in property <string> keyboard-note;
+
+    // Mouse
+    in property <[string]> mouse-commands;
+    in-out property <int> mouse-left;
+    in-out property <int> mouse-double;
+    in-out property <int> mouse-right;
+    in-out property <int> mouse-wheel-click;
+    in-out property <int> mouse-back;
+    in-out property <int> mouse-forward;
+    in-out property <bool> confirm-mouse-delete;
+    in property <[string]> wheel-choices;
+    in-out property <int> wheel;
+    in-out property <int> ctrl-wheel;
+    in-out property <int> shift-wheel;
+    in-out property <int> alt-wheel;
+    in-out property <int> sideways;
+
+    // Appearance
+    in-out property <int> theme;            // 0 follow system, 1 light, 2 dark
+    in-out property <bool> show-gallery;
+    in-out property <int> renderer;         // 0 automatic, 1 OpenGL, 2 GPU, 3 software
+    in property <string> renderer-now;
+
+    // Which setting changed (Rust reads its value from the window and saves).
+    callback changed(what: string);
+    // Buttons: "close", "choose-editor", "open-folder", "set-shortcut", "clear-shortcut",
+    // "restore-shortcuts", "restore-mouse", "cancel-capture".
+    callback action(name: string);
+    // A key pressed while capturing a shortcut.
+    callback key-captured(text: string, control: bool, shift: bool, alt: bool, meta: bool);
+
+    background: Palette.background;
+    accessible-role: groupbox;
+    accessible-label: @tr("Settings");
+
+    TouchArea { }   // nothing under the page takes clicks
+
+    keys := FocusScope {
+        key-pressed(event) => {
+            if (root.capturing) {
+                if (event.text == Key.Escape) {
+                    root.action("cancel-capture");
+                } else {
+                    root.key-captured(event.text, event.modifiers.control, event.modifiers.shift,
+                        event.modifiers.alt, event.modifiers.meta);
+                }
+                return accept;
+            }
+            if (event.text == Key.Escape) {
+                root.action("close");
+                return accept;
+            }
+            reject
+        }
+
+        VerticalLayout {
+            padding: 16px;
+            spacing: 12px;
+
+            HorizontalLayout {
+                Text {
+                    text: @tr("Settings");
+                    font-size: 1.4rem;
+                    font-weight: 600;
+                    color: Palette.foreground;
+                    vertical-alignment: center;
+                    horizontal-stretch: 1;
+                }
+                Button { text: @tr("Close"); clicked => { root.action("close"); } }
+            }
+
+            HorizontalLayout {
+                spacing: 16px;
+                vertical-stretch: 1;
+
+                pages := StandardListView {
+                    width: 200px;
+                    model: [
+                        { text: @tr("General") },
+                        { text: @tr("Viewer") },
+                        { text: @tr("Keyboard") },
+                        { text: @tr("Mouse") },
+                        { text: @tr("Appearance") },
+                    ];
+                    current-item <=> root.page;
+                    accessible-label: @tr("Settings pages");
+                }
+
+                Rectangle {
+                    horizontal-stretch: 1;
+                    border-radius: 6px;
+                    border-width: 1px;
+                    border-color: Palette.border;
+                    background: Palette.alternate-background;
+
+                    if root.page == 0: ScrollView {
+                        VerticalLayout {
+                            padding: 20px;
+                            spacing: 12px;
+                            alignment: start;
+                            Heading { text: @tr("Folder"); }
+                            CheckBox {
+                                text: @tr("Watch folder for changes");
+                                checked <=> root.watch-folder;
+                                toggled => { root.changed("watch-folder"); }
+                            }
+                            CheckBox {
+                                text: @tr("Jump to newest file");
+                                enabled: root.watch-folder;
+                                checked <=> root.jump-to-newest;
+                                toggled => { root.changed("jump-to-newest"); }
+                            }
+                            Note { text: @tr("New files show as soon as they finish saving, unless the photo on screen has unsaved changes."); }
+                            Heading { text: @tr("Editor"); }
+                            HorizontalLayout {
+                                spacing: 12px;
+                                Text {
+                                    text: root.editor-name == "" ? @tr("Not chosen yet") : root.editor-name;
+                                    vertical-alignment: center;
+                                    color: Palette.foreground;
+                                    horizontal-stretch: 1;
+                                    overflow: elide;
+                                }
+                                Button { text: @tr("Choose…"); clicked => { root.action("choose-editor"); } }
+                            }
+                            if root.can-associate: Heading { text: @tr("Default viewer"); }
+                            if root.can-associate: HorizontalLayout {
+                                spacing: 12px;
+                                Note {
+                                    text: @tr("Open photos in RGView when you double-click them in File Explorer. Windows asks you to confirm.");
+                                    vertical-alignment: center;
+                                    horizontal-stretch: 1;
+                                }
+                                Button {
+                                    text: @tr("Make RGView the Default Viewer…");
+                                    clicked => { root.action("set-default-viewer"); }
+                                }
+                            }
+                            Heading { text: @tr("Settings folder"); }
+                            HorizontalLayout {
+                                spacing: 12px;
+                                Text {
+                                    text: root.settings-folder;
+                                    vertical-alignment: center;
+                                    color: Palette.foreground;
+                                    horizontal-stretch: 1;
+                                    overflow: elide;
+                                }
+                                Button { text: @tr("Open Folder"); clicked => { root.action("open-folder"); } }
+                            }
+                        }
+                    }
+
+                    if root.page == 1: ScrollView {
+                        VerticalLayout {
+                            padding: 20px;
+                            spacing: 12px;
+                            alignment: start;
+                            Heading { text: @tr("Zoom"); }
+                            ChoiceRow {
+                                label: @tr("New images open at");
+                                choices: [@tr("Fit to window"), @tr("Actual size (100%)")];
+                                choice <=> root.open-at;
+                                selected => { root.changed("open-at"); }
+                            }
+                            ChoiceRow {
+                                label: @tr("100% shows");
+                                choices: [@tr("One photo pixel per screen pixel"), @tr("Pixels sized by Windows display scaling")];
+                                choice <=> root.hundred-percent;
+                                selected => { root.changed("hundred-percent"); }
+                            }
+                            ChoiceRow {
+                                label: @tr("Sharp pixels from");
+                                choices: ["100%", "200%", "400%", @tr("Never")];
+                                choice <=> root.sharp-from;
+                                selected => { root.changed("sharp-from"); }
+                            }
+                            Note { text: @tr("Below this zoom the picture is smoothed; from it up, each photo pixel shows as a sharp square, for checking focus."); }
+                            CheckBox {
+                                text: @tr("Free panning (any part of the photo can be dragged to the centre)");
+                                checked <=> root.free-pan;
+                                toggled => { root.changed("free-pan"); }
+                            }
+                            Heading { text: @tr("Colour and background"); }
+                            CheckBox {
+                                text: @tr("Colour management");
+                                checked <=> root.colour-management;
+                                toggled => { root.changed("colour-management"); }
+                            }
+                            ChoiceRow {
+                                label: @tr("Behind transparent parts");
+                                choices: [@tr("Nothing"), @tr("Checkerboard behind the window"), @tr("Checkerboard behind the image")];
+                                choice <=> root.transparency;
+                                selected => { root.changed("transparency"); }
+                            }
+                            ChoiceRow {
+                                label: @tr("Background");
+                                choices: [@tr("Theme"), @tr("Black"), @tr("Grey"), @tr("White")];
+                                choice <=> root.backdrop;
+                                selected => { root.changed("background"); }
+                            }
+                            Heading { text: @tr("Slideshow"); }
+                            HorizontalLayout {
+                                spacing: 12px;
+                                Text { text: @tr("Seconds per image"); width: 220px; vertical-alignment: center; color: Palette.foreground; }
+                                SpinBox {
+                                    minimum: 1;
+                                    maximum: 60;
+                                    value <=> root.slideshow-seconds;
+                                    accessible-label: @tr("Seconds per image");
+                                    edited => { root.changed("slideshow"); }
+                                }
+                                Rectangle { horizontal-stretch: 1; }
+                            }
+                            CheckBox {
+                                text: @tr("Show a countdown");
+                                checked <=> root.slideshow-countdown;
+                                toggled => { root.changed("slideshow"); }
+                            }
+                        }
+                    }
+
+                    if root.page == 2: VerticalLayout {
+                        padding: 20px;
+                        spacing: 12px;
+                        Note { text: @tr("Choose a command, then Set Shortcut and press the keys. Esc, Tab and Enter cannot be used."); }
+                        StandardTableView {
+                            vertical-stretch: 1;
+                            columns: [{ title: @tr("Command") }, { title: @tr("Shortcut") }];
+                            rows: root.shortcut-rows;
+                            current-row <=> root.shortcut-row;
+                            accessible-label: @tr("Commands and their shortcuts");
+                        }
+                        Text {
+                            text: root.capturing ? @tr("Press the new shortcut now (Esc cancels)…") : root.keyboard-note;
+                            color: root.capturing ? Palette.accent-background : Palette.foreground;
+                            wrap: word-wrap;
+                        }
+                        HorizontalLayout {
+                            spacing: 8px;
+                            Button {
+                                text: @tr("Set Shortcut");
+                                primary: true;
+                                enabled: root.shortcut-row >= 0 && !root.capturing;
+                                clicked => { root.action("set-shortcut"); keys.focus(); }
+                            }
+                            Button {
+                                text: @tr("Clear");
+                                enabled: root.shortcut-row >= 0 && !root.capturing;
+                                clicked => { root.action("clear-shortcut"); }
+                            }
+                            Rectangle { horizontal-stretch: 1; }
+                            Button {
+                                text: @tr("Restore Defaults");
+                                enabled: !root.capturing;
+                                clicked => { root.action("restore-shortcuts"); }
+                            }
+                        }
+                    }
+
+                    if root.page == 3: ScrollView {
+                        VerticalLayout {
+                            padding: 20px;
+                            spacing: 10px;
+                            alignment: start;
+                            Heading { text: @tr("Buttons"); }
+                            Note { text: @tr("What each button does when you click on the image."); }
+                            MouseRow { label: @tr("Left click"); label-width: 220px; commands: root.mouse-commands; choice <=> root.mouse-left; selected => { root.changed("mouse"); } }
+                            MouseRow { label: @tr("Left double-click"); label-width: 220px; commands: root.mouse-commands; choice <=> root.mouse-double; selected => { root.changed("mouse"); } }
+                            MouseRow { label: @tr("Right click"); label-width: 220px; commands: root.mouse-commands; choice <=> root.mouse-right; selected => { root.changed("mouse"); } }
+                            MouseRow { label: @tr("Wheel click"); label-width: 220px; commands: root.mouse-commands; choice <=> root.mouse-wheel-click; selected => { root.changed("mouse"); } }
+                            MouseRow { label: @tr("Back"); label-width: 220px; commands: root.mouse-commands; choice <=> root.mouse-back; selected => { root.changed("mouse"); } }
+                            MouseRow { label: @tr("Forward"); label-width: 220px; commands: root.mouse-commands; choice <=> root.mouse-forward; selected => { root.changed("mouse"); } }
+                            CheckBox {
+                                text: @tr("Ask before a mouse button deletes an image");
+                                checked <=> root.confirm-mouse-delete;
+                                toggled => { root.changed("mouse"); }
+                            }
+                            Heading { text: @tr("Wheel"); }
+                            MouseRow { label: @tr("Wheel"); label-width: 220px; commands: root.wheel-choices; choice <=> root.wheel; selected => { root.changed("wheel"); } }
+                            MouseRow { label: @tr("Ctrl + wheel"); label-width: 220px; commands: root.wheel-choices; choice <=> root.ctrl-wheel; selected => { root.changed("wheel"); } }
+                            MouseRow { label: @tr("Shift + wheel"); label-width: 220px; commands: root.wheel-choices; choice <=> root.shift-wheel; selected => { root.changed("wheel"); } }
+                            MouseRow { label: @tr("Alt + wheel"); label-width: 220px; commands: root.wheel-choices; choice <=> root.alt-wheel; selected => { root.changed("wheel"); } }
+                            MouseRow { label: @tr("Sideways scrolling"); label-width: 220px; commands: root.wheel-choices; choice <=> root.sideways; selected => { root.changed("wheel"); } }
+                            HorizontalLayout {
+                                alignment: start;
+                                padding-top: 8px;
+                                Button { text: @tr("Restore Defaults"); clicked => { root.action("restore-mouse"); } }
+                            }
+                        }
+                    }
+
+                    if root.page == 4: ScrollView {
+                        VerticalLayout {
+                            padding: 20px;
+                            spacing: 12px;
+                            alignment: start;
+                            ChoiceRow {
+                                label: @tr("Theme");
+                                choices: [@tr("Follow system"), @tr("Light"), @tr("Dark")];
+                                choice <=> root.theme;
+                                selected => { root.changed("theme"); }
+                            }
+                            CheckBox {
+                                text: @tr("Show gallery");
+                                checked <=> root.show-gallery;
+                                toggled => { root.changed("show-gallery"); }
+                            }
+                            ChoiceRow {
+                                label: @tr("Renderer");
+                                choices: [@tr("Automatic"), "OpenGL", "GPU", @tr("Software")];
+                                choice <=> root.renderer;
+                                selected => { root.changed("renderer"); }
+                            }
+                            Note { text: @tr("The renderer changes next time RGView starts. In use now: {}.", root.renderer-now); }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    init => {
+        pages.focus();
+    }
+}

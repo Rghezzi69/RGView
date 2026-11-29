@@ -1,0 +1,141 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Release builds (spec 6.3, OSS-07). Pushing a tag such as v1.0.0 builds every package, writes
+# SHA-256 checksums and creates a *draft* GitHub release for the maintainer to check and publish. GitHub
+# attaches the source code to every release. Run by hand (Actions → Release → Run workflow) to
+# build the packages without making a release.
+#
+# Windows x64: per-user NSIS installer and portable ZIP. macOS (Apple Silicon): DMG. Linux x64:
+# tar.gz. macOS and Linux are built here but not tested by hand, and the release notes say so
+# (the maintainer's decision, 2026-11-26). Native Windows ARM64 comes after 1.0 (the maintainer's decision,
+# 2026-11-29); ARM PCs use the x64 version.
+
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_PACKAGER_VERSION: "0.11.8"
+
+jobs:
+  windows:
+    name: Windows x64
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: release-windows
+      - run: cargo install cargo-packager --locked --version ${{ env.CARGO_PACKAGER_VERSION }}
+      - name: Build (full LTO)
+        run: cargo build --profile dist -p rgview-app
+      - name: Installer
+        run: cargo packager --profile dist -p rgview-app -f nsis
+      - name: Portable ZIP
+        shell: bash
+        run: tools/package.sh zip dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: |
+            target/packages/*-setup.exe
+            target/packages/*.zip
+          if-no-files-found: error
+
+  macos:
+    name: macOS Apple Silicon
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: release-macos
+      - run: cargo install cargo-packager --locked --version ${{ env.CARGO_PACKAGER_VERSION }}
+      - name: Build (full LTO)
+        run: cargo build --profile dist -p rgview-app
+      - name: DMG
+        run: cargo packager --profile dist -p rgview-app -f dmg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos
+          path: target/packages/*.dmg
+          if-no-files-found: error
+
+  linux:
+    name: Linux x64
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Linux packages for Slint
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libfontconfig1-dev libxkbcommon-dev libxkbcommon-x11-dev \
+            libxcb-shape0-dev libxcb-xfixes0-dev libwayland-dev libgl1-mesa-dev
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: release-linux
+      - name: Build (full LTO)
+        run: cargo build --profile dist -p rgview-app
+      - name: tar.gz
+        run: tools/package.sh tar dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: target/packages/*.tar.gz
+          if-no-files-found: error
+
+  release:
+    name: Draft release
+    needs: [windows, macos, linux]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Checksums (OSS-07)
+        working-directory: dist
+        run: sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
+      - name: Release notes
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          # This version's section of CHANGELOG.md, without its heading.
+          awk -v v="$version" '
+            /^## / { if (found) exit; if (index($0, "[" v "]")) { found = 1; next } }
+            found { print }
+          ' CHANGELOG.md > notes.md
+          cat >> notes.md <<'EOF'
+
+          ## Downloads
+
+          | System | File |
+          | --- | --- |
+          | Windows 10 and 11 (x64) | `rgview_…_x64-setup.exe` (installer, no administrator rights needed) or `rgview_…_windows_x64.zip` (no installation) |
+          | Windows on ARM | Use the x64 version; Windows runs it through its built-in emulation. A native ARM64 version will follow after 1.0. |
+          | macOS 14 or later, Apple Silicon | the `.dmg` (**untested**) |
+          | Linux x64 (X11) | `rgview_…_linux_x64.tar.gz` (**untested**) |
+
+          The macOS and Linux builds are made automatically but have not been tried by hand yet.
+          RGView is not code-signed: Windows may show a SmartScreen warning the first time
+          (More info → Run anyway), and on macOS open it with right-click → Open.
+
+          Check a download against `SHA256SUMS.txt` with `certutil -hashfile <file> SHA256` on
+          Windows or `shasum -a 256 <file>` on macOS and Linux.
+          EOF
+          cat notes.md
+      - name: Create the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* --draft --verify-tag \
+            --title "RGView ${GITHUB_REF_NAME#v}" --notes-file notes.md

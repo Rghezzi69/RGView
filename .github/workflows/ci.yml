@@ -1,0 +1,131 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Continuous integration (RUST-06): format, lint, test and licence/advisory checks on every
+# push and pull request, on Windows (x86_64 and aarch64) and Linux (x86_64). macOS (aarch64)
+# runs only for release tags (v*) or when started by hand (Actions → CI → Run workflow): its
+# minutes count ten times against the free allowance (the maintainer's decision, 2026-11-29).
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  checks:
+    name: Format and source checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+      - run: cargo fmt --all --check
+      - name: No unsafe-code exemptions in our own source (RUST-04)
+        # Only the attributes #[allow(unsafe_code)] and #![allow(unsafe_code)]; comments that
+        # mention them are fine.
+        run: |
+          if grep -rnE '#!?\[[[:space:]]*allow[[:space:]]*\([[:space:]]*unsafe_code[[:space:]]*\)[[:space:]]*\]' crates/*/src; then
+            echo "allow(unsafe_code) is not permitted"; exit 1
+          fi
+      - name: No file starts with a UTF-8 byte-order mark
+        run: |
+          bom=$(git ls-files -z | while IFS= read -r -d '' f; do
+            if [ -f "$f" ] && [ "$(head -c3 "$f" | od -An -tx1 | tr -d ' \n')" = "efbbbf" ]; then echo "$f"; fi
+          done)
+          if [ -n "$bom" ]; then echo "Files with a byte-order mark (save as UTF-8 without BOM):"; echo "$bom"; exit 1; fi
+      - name: Every source file has an SPDX header (OSS-01)
+        run: |
+          # grep -L exits with 1 when every file has the header, so its status is ignored.
+          missing=$(find crates tools assets .github -type f -not -path '*/target/*' \
+            \( -name '*.rs' -o -name '*.slint' -o -name '*.svg' -o -name '*.yml' -o -name '*.sh' \) \
+            -exec grep -L "SPDX-License-Identifier: GPL-3.0-or-later" {} + || true)
+          if [ -n "$missing" ]; then echo "Missing SPDX header:"; echo "$missing"; exit 1; fi
+
+  deny:
+    name: cargo deny
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          command: check
+
+  notices:
+    name: Third-party notices up to date (OSS-03)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      # 0.9.3 builds its command-line tool only with the `cli` feature.
+      - run: cargo install cargo-about --locked --version 0.9.3 --features cli
+      - name: Compare with a fresh copy
+        run: |
+          cargo about generate -m crates/rgview-app/Cargo.toml about.hbs -o /tmp/notices.txt
+          if ! diff -q /tmp/notices.txt crates/rgview-app/third-party-notices.txt; then
+            echo "crates/rgview-app/third-party-notices.txt is out of date: run the command in about.toml"
+            diff /tmp/notices.txt crates/rgview-app/third-party-notices.txt | head -40
+            exit 1
+          fi
+
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows x86_64
+            os: windows-latest
+            target: x86_64-pc-windows-msvc
+            test: true
+          - name: Windows aarch64 (build only)
+            os: windows-latest
+            target: aarch64-pc-windows-msvc
+            test: false
+          - name: Linux x86_64
+            os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            test: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+          components: clippy
+      - name: Linux packages for Slint
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libfontconfig1-dev libxkbcommon-dev libxkbcommon-x11-dev \
+            libxcb-shape0-dev libxcb-xfixes0-dev libwayland-dev libgl1-mesa-dev
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.target }}
+      - run: cargo clippy --workspace --all-targets --target ${{ matrix.target }} -- -D warnings
+      - run: cargo test --workspace --target ${{ matrix.target }}
+        if: matrix.test
+      - run: cargo build --workspace --target ${{ matrix.target }}
+        if: ${{ !matrix.test }}
+
+  macos:
+    name: macOS aarch64
+    # A separate job, so no macOS runner starts at all for ordinary pushes.
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: aarch64-apple-darwin
+      - run: cargo clippy --workspace --all-targets --target aarch64-apple-darwin -- -D warnings
+      - run: cargo test --workspace --target aarch64-apple-darwin

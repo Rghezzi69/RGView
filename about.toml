@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Help → About → Third-party Notices (OSS-03). Regenerate after changing dependencies (install
+# once with `cargo install cargo-about --locked --version 0.9.3 --features cli`):
+#   cargo about generate -m crates/rgview-app/Cargo.toml about.hbs -o crates/rgview-app/third-party-notices.txt
+# CI checks that the file in the repository is up to date. The accepted licences match the
+# allow list in deny.toml.
+
+accepted = [
+    "GPL-3.0-only",
+    "GPL-3.0-or-later",
+    "MPL-2.0",
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "BSL-1.0",
+    "ISC",
+    "Zlib",
+    "Unicode-3.0",
+    "CC0-1.0",
+    "0BSD",
+    "Unlicense",
+]
+
+# Only what goes into the program: no build-only or development dependencies, and only the
+# platforms RGView is released for.
+ignore-build-dependencies = true
+ignore-dev-dependencies = true
+targets = [
+    "x86_64-pc-windows-msvc",
+    "aarch64-apple-darwin",
+    "x86_64-unknown-linux-gnu",
+]
+# RGView's own crates (not published) are not third-party libraries.
+private = { ignore = true }
+
+# libwebp-sys builds Google's libwebp (C) into RGView: list libwebp's own BSD licence as well as
+# the wrapper's MIT one. The checksum makes this fail loudly if a new version changes the file.
+[libwebp-sys.clarify]
+license = "MIT AND BSD-3-Clause"
+
+[[libwebp-sys.clarify.files]]
+path = "vendor/COPYING"
+license = "BSD-3-Clause"
+checksum = "5aec868f669e384a22372a4e8a1a6cd7d44c64cd451f960ca69cc170d1e13acf"

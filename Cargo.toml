@@ -1,0 +1,95 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/rgview-app",
+    "crates/rgview-core",
+    "crates/rgview-codecs",
+    "crates/rgview-render",
+    "crates/rgview-platform",
+]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.95"
+license = "GPL-3.0-or-later"
+publish = false
+
+[workspace.dependencies]
+rgview-core = { path = "crates/rgview-core" }
+rgview-codecs = { path = "crates/rgview-codecs" }
+rgview-render = { path = "crates/rgview-render" }
+rgview-platform = { path = "crates/rgview-platform" }
+
+log = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+directories = "6"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "gif", "webp"] }
+tiff = "0.11"
+# Same version as Slint's own SVG support, so only one copy is built.
+resvg = { version = "0.49", default-features = false, features = ["text", "system-fonts", "memmap-fonts", "raster-images"] }
+kamadak-exif = "0.6"
+crc32fast = "1"
+# Little CMS and libwebp are the only C libraries allowed (RUST-04).
+lcms2 = "6.3"
+webp = { version = "0.3", default-features = false }
+fast_image_resize = "6"
+crossbeam-channel = "0.5"
+lru = "0.19"
+arboard = { version = "3.7", default-features = false, features = ["image-data"] }
+rfd = "0.18"
+# Delete to the recycle bin (spec 3.2, AT-08).
+trash = "5.4"
+# File Watcher (spec 5.2): native watchers with a polling fallback, debounced per path.
+notify = "8"
+notify-debouncer-full = "0.6"
+# Set as Wallpaper (PLAT-02). No default features: the download-from-URL code and its network
+# libraries are not built (NFR-PRIV-01; the maintainer's decision, 2026-11-26).
+wallpaper = { version = "3.2", default-features = false }
+# Save as PDF (AT-12). No default features: RGView only places a picture on a page, so the
+# HTML and font layout parts are not built. `jpeg` stores the photo JPEG-compressed (through
+# the `image` crate RGView already uses), so a PDF is not many times the photo's size.
+printpdf = { version = "0.13", default-features = false, features = ["jpeg"] }
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+# Thin LTO and the default codegen units for everyday release builds: `codegen-units = 1` ran the
+# test PC out of memory (2026-11-26).
+[profile.release]
+lto = "thin"
+
+# The published packages (release workflow): full LTO, about 5 MB smaller. Locally it needs
+# `--jobs 1` (peak 2.5 GB, 2026-11-30): `cargo build --profile dist -p rgview-app --jobs 1`.
+[profile.dist]
+inherits = "release"
+lto = "fat"
+codegen-units = 1
+
+# Optimise only the image crates in debug builds, so decoding and resizing are usable while
+# developing. Slint, wgpu and the rest stay unoptimised to keep build memory down.
+[profile.dev.package.image]
+opt-level = 2
+[profile.dev.package.zune-jpeg]
+opt-level = 2
+[profile.dev.package.png]
+opt-level = 2
+[profile.dev.package.gif]
+opt-level = 2
+[profile.dev.package.tiff]
+opt-level = 2
+[profile.dev.package.fast_image_resize]
+opt-level = 2
+[profile.dev.package.image-webp]
+opt-level = 2
+[profile.dev.package.weezl]
+opt-level = 2
+[profile.dev.package.tiny-skia]
+opt-level = 2
+[profile.dev.package.resvg]
+opt-level = 2
+[profile.dev.package.lcms2-sys]
+opt-level = 2
+[profile.dev.package.libwebp-sys]
+opt-level = 2
