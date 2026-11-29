@@ -829,8 +829,10 @@ Goal: installable builds on GitHub.
   known-issue note `docs/known-issues/gpu-frame-pacing.md`. The history was replaced by a single
   first commit and the GitHub repository created again, so earlier commits and CI runs are not
   published.
-- 2026-11-30: Waiting on: the repository going public; then a release workflow run including
-  macOS, to build the DMG for the first time.
+- 2026-11-30: Repository public. Actions moved off Node.js 20: `actions/checkout@v7`,
+  `actions/upload-artifact@v7`, `actions/download-artifact@v8` (`Swatinem/rust-cache@v2` already
+  runs on Node.js 24). A release run started by hand now also makes the draft release, for the
+  version in `Cargo.toml`; GitHub creates the tag only when the draft is published.
 
 ---
 

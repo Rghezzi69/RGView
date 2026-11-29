@@ -1,8 +1,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Release builds (spec 6.3, OSS-07). Pushing a tag such as v1.0.0 builds every package, writes
 # SHA-256 checksums and creates a *draft* GitHub release for the maintainer to check and publish. GitHub
-# attaches the source code to every release. Run by hand (Actions → Release → Run workflow) to
-# build the packages without making a release.
+# attaches the source code to every release. Run by hand (Actions → Release → Run workflow) on
+# main, it makes the same draft for the version in Cargo.toml without a tag; GitHub creates the
+# tag when the draft is published.
 #
 # Windows x64: per-user NSIS installer and portable ZIP. macOS (Apple Silicon): DMG. Linux x64:
 # tar.gz. macOS and Linux are built here but not tested by hand, and the release notes say so
@@ -25,7 +26,7 @@ jobs:
     name: Windows x64
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
@@ -38,7 +39,7 @@ jobs:
       - name: Portable ZIP
         shell: bash
         run: tools/package.sh zip dist
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: windows
           path: |
@@ -50,7 +51,7 @@ jobs:
     name: macOS Apple Silicon
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
@@ -60,7 +61,7 @@ jobs:
         run: cargo build --profile dist -p rgview-app
       - name: DMG
         run: cargo packager --profile dist -p rgview-app -f dmg
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: macos
           path: target/packages/*.dmg
@@ -70,7 +71,7 @@ jobs:
     name: Linux x64
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - name: Linux packages for Slint
         run: |
@@ -84,7 +85,7 @@ jobs:
         run: cargo build --profile dist -p rgview-app
       - name: tar.gz
         run: tools/package.sh tar dist
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: linux
           path: target/packages/*.tar.gz
@@ -93,13 +94,24 @@ jobs:
   release:
     name: Draft release
     needs: [windows, macos, linux]
-    if: startsWith(github.ref, 'refs/tags/v')
+    # From a tag, or by hand from main: then the draft is for the version in Cargo.toml, and
+    # GitHub creates its tag only when the draft is published.
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - name: Version
+        run: |
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            tag="$GITHUB_REF_NAME"
+          else
+            tag="v$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -n 1)"
+          fi
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+          echo "$tag"
+      - uses: actions/download-artifact@v8
         with:
           path: dist
           merge-multiple: true
@@ -108,7 +120,7 @@ jobs:
         run: sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
       - name: Release notes
         run: |
-          version="${GITHUB_REF_NAME#v}"
+          version="${TAG#v}"
           # This version's section of CHANGELOG.md, without its heading.
           awk -v v="$version" '
             /^## / { if (found) exit; if (index($0, "[" v "]")) { found = 1; next } }
@@ -137,5 +149,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" dist/* --draft --verify-tag \
-            --title "RGView ${GITHUB_REF_NAME#v}" --notes-file notes.md
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            where=(--verify-tag)
+          else
+            where=(--target "$GITHUB_SHA")
+          fi
+          gh release create "$TAG" dist/* --draft "${where[@]}" \
+            --title "RGView ${TAG#v}" --notes-file notes.md
