@@ -833,6 +833,12 @@ Goal: installable builds on GitHub.
   `actions/upload-artifact@v7`, `actions/download-artifact@v8` (`Swatinem/rust-cache@v2` already
   runs on Node.js 24). A release run started by hand now also makes the draft release, for the
   version in `Cargo.toml`; GitHub creates the tag only when the draft is published.
+- 2026-11-30: Release run by hand (all jobs passed): every package built with the `dist`
+  profile (full LTO), and the DMG built for the first time. Draft release "RGView 1.0.0" for
+  commit 3ebebae, not published: `rgview_1.0.0_x64-setup.exe` 12,194,258 bytes,
+  `rgview_1.0.0_windows_x64.zip` 14,642,821, `RGView_1.0.0_aarch64.dmg` 13,285,396,
+  `rgview_1.0.0_linux_x64.tar.gz` 17,507,213, `SHA256SUMS.txt` 375. Waiting on: the Windows
+  Sandbox install test; then the maintainer publishes the draft.
 
 ---
 
