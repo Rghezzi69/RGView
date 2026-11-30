@@ -691,7 +691,7 @@ Goal: RGView fits into the desktop like a native app.
 
 Goal: installable builds on GitHub.
 
-- [ ] `cargo-packager`: Windows per-user NSIS installer and portable ZIP, macOS DMG; Linux tar.gz
+- [x] `cargo-packager`: Windows per-user NSIS installer and portable ZIP, macOS DMG; Linux tar.gz
       script (RUST-07, OSS-08). Windows x64 only: native ARM64 comes after 1.0; CI keeps
       compiling it, and the release notes tell ARM PC owners to use the x64 version (the maintainer's
       decision, 2026-11-29).
@@ -699,40 +699,35 @@ Goal: installable builds on GitHub.
       RGView, file and product version 1.0.0, description "RGView image viewer", copyright
       line; with the icon, through the `winresource` build dependency (MIT, Windows only;
       the maintainer approved, 2026-11-29).
-- [ ] Build the 1.0 release with full LTO (`lto = "fat"`, `codegen-units = 1`). Until then the
+- [x] Build the 1.0 release with full LTO (`lto = "fat"`, `codegen-units = 1`). Until then the
       release profile uses thin LTO with the default codegen units, because full LTO ran the test PC
       out of memory (2026-11-26). The maintainer's decision (2026-11-26): try it once with `--jobs 1`, only
       when the maintainer says the PC is free; if it fails, ship 1.0 with thin LTO. The trial passed
       (2026-11-30), so the release workflow builds with a `dist` profile (full LTO) and local
-      release builds stay thin (the maintainer's decision, 2026-11-30). Ticked when 1.0 is built.
+      release builds stay thin (the maintainer's decision, 2026-11-30). 1.0.0 was built this way.
 - [x] Application icon into the executable, the installers and Default apps. The maintainer chose design
       C, "viewfinder" (2026-11-29), from three proposals: `assets/icon/rgview.svg` for 48 px and
       up, with hand-tuned `rgview-16.svg` and `rgview-32.svg` (thicker brackets on whole pixels)
       for the small sizes.
-- [ ] macOS and Linux builds made in CI; the release notes mark them "untested" (the maintainer's
+- [x] macOS and Linux builds made in CI; the release notes mark them "untested" (the maintainer's
       decision, 2026-11-26).
-- [ ] Help → About: version, GPLv3, link to the source, third-party notices (OSS-03, OSS-05).
+- [x] Help → About: version, GPLv3, link to the source, third-party notices (OSS-03, OSS-05).
 - [x] Move the active renderer from the status bar to Help → About and the `--log` output.
 - [x] `README.md`, `CHANGELOG.md`, `LICENSE` (section 6.2).
 - [x] Fill in the GitHub repository address for Help → Check for Updates once the repository is
       created (the maintainer's decision, 2026-11-26; until then the menu item says it is not available).
-- [ ] GitHub release with SHA-256 checksums (OSS-07).
-- [ ] Install tests as a standard user on a clean machine (Windows Sandbox, the maintainer's decision,
-      2026-11-26); performance check against the NFR table.
-- [ ] Low priority: idle memory with one 12 MP photo. The targets (≤ 250 MB at Fit, ≤ 400 MB
-      at 100%, OpenGL, after the trim; the maintainer's decision, 2026-11-26) are already met; this is
-      only a chance to lower it further. Measured 2026-11-26 (release build, the test PC, window maximised at
-      3000 × 1486, after the 60 s cache trim): empty folder 51 MB; Fit 178 MB; 100% 382 MB;
-      Software renderer at Fit 99 MB. The photo is held as the decoded pyramid in the cache
-      (60 MB), a copy of each uploaded level for Slint (11 MB at Fit, plus 46 MB once 100% has
-      been shown; both levels are kept until the next photo), and the OpenGL texture, whose
-      driver memory counts against RGView. Dropping the copies (experiment, not kept) saved
-      19 MB at Fit and 67 MB at 100% (315 MB), but takes the picture off the screen: with
-      Slint's safe image API the copy and the texture go together. The `unsafe`
-      borrowed-texture route is ruled out (the maintainer, 2026-11-26). Options to look at: keep only the
-      level on screen (drop the others when the view changes), or upload only the visible part
-      at 100%.
-- [ ] Release checklist AT-10 and AT-11.
+- [x] GitHub release with SHA-256 checksums (OSS-07).
+- [x] Install tests as a standard user on a clean machine (Windows Sandbox, the maintainer's decision,
+      2026-11-26); performance check against the NFR table. The maintainer ran the Sandbox test
+      before publishing 1.0.0. Performance: no separate pass for 1.0; the measurements in the
+      Phase 1, 4 and 7 logs (start-up, preloading, memory) meet the NFR targets.
+- [x] Release checklist AT-10 and AT-11 (checked against the `v1.0.0` tag, commit 3ebebae).
+      AT-11: CI on that commit passed `cargo deny`, the third-party notices check and the SPDX
+      check (every `.rs`, `.slint`, `.ps1`, `.sh` and `.yml` file has a header). AT-10: the
+      published packages were built by the public release workflow from that commit; our crates
+      have no Cargo features, so every build has the same feature set; the UI text has no licence
+      prompt, badge or upsell (the only "licence" text introduces the third-party notices).
+- Moved to After 1.0: the low-priority idle-memory item (the 1.0 targets are already met).
 
 **Maintainer checks**
 - Install from the release on a second PC (or a fresh Windows user account) and run through a
@@ -839,6 +834,9 @@ Goal: installable builds on GitHub.
   `rgview_1.0.0_windows_x64.zip` 14,642,821, `RGView_1.0.0_aarch64.dmg` 13,285,396,
   `rgview_1.0.0_linux_x64.tar.gz` 17,507,213, `SHA256SUMS.txt` 375. Waiting on: the Windows
   Sandbox install test; then the maintainer publishes the draft.
+- 2026-11-30: The maintainer ran the Windows Sandbox test and published RGView 1.0.0; GitHub
+  created the `v1.0.0` tag on commit 3ebebae. AT-10 and AT-11 checked against the tag. Phase 7
+  complete; the low-priority idle-memory item moved to After 1.0.
 
 ---
 
@@ -851,3 +849,16 @@ Not part of the 1.0 release; picked up once it is out.
       The maintainer's decision, 2026-11-26.
 - [ ] Native Windows ARM64 installer and ZIP (spec 3.1). In 1.0, ARM PCs run the x64 build
       through emulation; CI already compiles ARM64. The maintainer's decision, 2026-11-29.
+- [ ] Low priority: idle memory with one 12 MP photo (moved from Phase 7). The targets
+      (≤ 250 MB at Fit, ≤ 400 MB at 100%, OpenGL, after the trim; the maintainer's decision,
+      2026-11-26) are already met; this is only a chance to lower it further. Measured
+      2026-11-26 (release build, the test PC, window maximised, after the 60 s cache trim):
+      empty folder 51 MB; Fit 178 MB; 100% 382 MB; Software renderer at Fit 99 MB. The photo is
+      held as the decoded pyramid in the cache (60 MB), a copy of each uploaded level for Slint
+      (11 MB at Fit, plus 46 MB once 100% has been shown; both levels are kept until the next
+      photo), and the OpenGL texture, whose driver memory counts against RGView. Dropping the
+      copies (experiment, not kept) saved 19 MB at Fit and 67 MB at 100% (315 MB), but takes the
+      picture off the screen: with Slint's safe image API the copy and the texture go together.
+      The `unsafe` borrowed-texture route is ruled out (the maintainer, 2026-11-26). Options to
+      look at: keep only the level on screen (drop the others when the view changes), or upload
+      only the visible part at 100%.

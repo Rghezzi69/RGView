@@ -3,7 +3,7 @@
 
 Notable changes to RGView, newest first. Dates are when the version was released.
 
-## [1.0.0] - Unreleased
+## [1.0.0] - 2026-11-30
 
 The first release.
 
