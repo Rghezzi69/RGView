@@ -712,6 +712,8 @@ Goal: installable builds on GitHub.
 - [x] macOS and Linux builds made in CI; the release notes mark them "untested" (the maintainer's
       decision, 2026-11-26).
 - [x] Help → About: version, GPLv3, link to the source, third-party notices (OSS-03, OSS-05).
+      The maintainer checked the Third-party Notices page on screen, including scrolling, during
+      the Windows Sandbox test (2026-11-30).
 - [x] Move the active renderer from the status bar to Help → About and the `--log` output.
 - [x] `README.md`, `CHANGELOG.md`, `LICENSE` (section 6.2).
 - [x] Fill in the GitHub repository address for Help → Check for Updates once the repository is
@@ -719,8 +721,9 @@ Goal: installable builds on GitHub.
 - [x] GitHub release with SHA-256 checksums (OSS-07).
 - [x] Install tests as a standard user on a clean machine (Windows Sandbox, the maintainer's decision,
       2026-11-26); performance check against the NFR table. The maintainer ran the Sandbox test
-      before publishing 1.0.0. Performance: no separate pass for 1.0; the measurements in the
-      Phase 1, 4 and 7 logs (start-up, preloading, memory) meet the NFR targets.
+      before publishing 1.0.0. Performance: no separate pass for 1.0 (the maintainer's decision,
+      2026-11-30); the measurements in the Phase 1, 4 and 7 logs (start-up, preloading, memory)
+      meet the NFR targets.
 - [x] Release checklist AT-10 and AT-11 (checked against the `v1.0.0` tag, commit 3ebebae).
       AT-11: CI on that commit passed `cargo deny`, the third-party notices check and the SPDX
       check (every `.rs`, `.slint`, `.ps1`, `.sh` and `.yml` file has a header). AT-10: the
@@ -837,6 +840,8 @@ Goal: installable builds on GitHub.
 - 2026-11-30: The maintainer ran the Windows Sandbox test and published RGView 1.0.0; GitHub
   created the `v1.0.0` tag on commit 3ebebae. AT-10 and AT-11 checked against the tag. Phase 7
   complete; the low-priority idle-memory item moved to After 1.0.
+- 2026-11-30: The maintainer confirmed the Third-party Notices page looked right during the
+  Sandbox test, and decided no separate performance pass is needed for 1.0.
 
 ---
 
